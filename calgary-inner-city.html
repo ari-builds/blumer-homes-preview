@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Calgary inner city home builder | Blumer Homes</title><meta name="description" content="Infill, duplexes and custom homes in Calgary's inner city.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"></head><body>
+<div class="preview">Private preview built for Steve Blumer by NetClicks by Ari. Real photos and words from the old blumerhomes.ca.</div>
+<header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links"><a href="work.html">Our work</a><a href="how-we-build.html">How we build</a><a href="commercial.html">Commercial</a><a href="areas.html">Areas</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a class="navcall" href="tel:+14039230015">403-923-0015</a></nav></div></header>
+
+<section class="phero"><div class="wrap two" style="align-items:end"><div><div class="crumb"><a href="index.html">Home</a> / <a href="areas.html">Areas</a> / Calgary inner city</div><div class="eyebrow">Calgary inner city</div><h1>Infill, duplexes and custom homes in Calgary's inner city.</h1><p>Calgary's inner city is where Blumer Homes does most of its work: old lots, new homes that fit the street, and floor plans that make a 25 or 50 ft lot feel bigger than it is.</p>
+<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn btn-dark" href="tel:+14039230015">Call Steve</a><a class="btn btn-line" href="work.html">See the work</a></div></div>
+<img class="clip" src="img/infill.jpg" alt="Calgary inner city" style="border-radius:22px;aspect-ratio:4/3;object-fit:cover"></div></section>
+<section class="build"><div class="wrap"><div class="facts"><div class="reveal"><b>Fits the street</b><span>Like the Hillhurst traditional, designed to blend in with its neighbours.</span></div><div class="reveal"><b>Feels bigger</b><span>Extra tall ceilings and oversized windows make an infill floor plan bright and open.</span></div><div class="reveal"><b>Duplexes and suites</b><span>Dignified duplexes and homes with legal basement suites.</span></div><div class="reveal"><b>Investor friendly</b><span>Building under market value makes a strong case for investors who flip or hold.</span></div></div></div></section>
+<section><div class="wrap two"><div class="reveal"><div class="eyebrow">How it works here</div><h2 style="margin:10px 0 14px">Three ways to build, <em>same as Calgary.</em></h2><p style="color:var(--mute)">Project management at builder's cost, bank draws, or builder financing. <a href="how-we-build.html">See how each one works.</a></p></div><div class="map"><svg viewBox="0 0 470 560"><polygon class="prov" points="60,30 400,30 400,536 262,536 240,508 223,467 182,426 145,389 114,352 60,315"/><path class="route" d="M262 442 Q 382 311 353 180"/><circle class="pin home" cx="262" cy="442" r="7"/><text x="271" y="436">Calgary</text><circle class="pin" cx="353" cy="180" r="4.5"/><text x="362" y="174">Fort McMurray</text><circle class="pin" cx="284" cy="442" r="4.5"/><text x="293" y="436">Strathmore</text><circle class="pin" cx="268" cy="463" r="4.5"/><text x="277" y="477">High River</text><circle class="pin" cx="270" cy="442" r="4.5"/><text x="279" y="456">Chestermere</text><circle class="pin" cx="281" cy="327" r="4.5"/><text x="290" y="321">Edmonton</text><circle class="pulse" cx="262" cy="442" r="8"/></svg></div></div></section><section style="padding-top:0"><div class="wrap"><div class="contact reveal">
+<div><div class="eyebrow" style="color:#e2a571">Start here</div><h2 style="margin-top:12px">Tell Steve about <em>your project.</em></h2><p>Lot address, rough size, and when you want to start. He'll call you back himself.</p></div>
+<div style="display:grid;gap:12px;align-content:center"><a class="btn btn-cu" href="tel:+14039230015">Call 403-923-0015</a><a class="btn" style="background:#26231f;color:var(--paper)" href="contact.html">Send your lot or plans</a></div>
+</div></div></section>
+<footer><div class="wrap">Blumer Homes, Calgary, Alberta · <a href="tel:+14039230015">403-923-0015</a> · <a href="mailto:steve.blumer@gmail.com">steve.blumer@gmail.com</a><br>
+<span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="index.html">Home</a><a href="work.html">Our work</a><a href="how-we-build.html">How we build</a><a href="commercial.html">Commercial</a><a href="areas.html">Areas</a><a href="about.html">About</a><a href="contact.html">Contact</a></span><br>
+Member of the RMWB Approved Builders List and the National Home Warranty program.</div></footer>
+<a class="btn btn-dark mcall" href="tel:+14039230015">Call Steve</a><div class="lb" id="lb"><img alt=""></div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal,.clip,.bars,.curve,.map').forEach(el=>io.observe(el));
+// count up
+document.querySelectorAll('[data-count]').forEach(el=>{const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const end=+el.dataset.count;let t0=null;
+const step=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1600);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(el.dataset.suf||'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});o.observe(el)});
+// carousel
+const car=document.querySelector('.car');if(car){const qs=[...car.querySelectorAll('.q')],dots=document.querySelector('.dots');let i=0;
+qs.forEach((_,k)=>{const b=document.createElement('b');b.onclick=()=>go(k);dots.appendChild(b)});
+function go(k){i=k;qs.forEach((q,j)=>q.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}go(0);setInterval(()=>go((i+1)%qs.length),5200)}
+</script></body></html>
