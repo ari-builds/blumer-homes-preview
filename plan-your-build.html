@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Plan your build | Blumer Homes</title><meta name="description" content="Sketch your home: lot width, storeys, style, basement suite and garage. Send the plan to Steve.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"></head><body>
+<div class="preview">Private preview built for Steve Blumer by NetClicks by Ari. Real photos and words from the old blumerhomes.ca.</div>
+<header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links"><a href="services.html">Services</a><a href="work.html">Our work</a><a href="plan-your-build.html" class=on>Plan your build</a><a href="how-we-build.html">How we build</a><a href="areas.html">Areas</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a class="navcall" href="tel:+14039230015">403-923-0015</a></nav></div></header>
+
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Plan your build</div><div class="eyebrow">Plan your build</div><h1>Sketch it. <em>Send it to Steve.</em></h1><p>Pick a lot, a size and a style and watch it draw itself. Steve takes it from there and calls you back.</p></div></section>
+<section style="padding-top:10px"><div class="wrap cfg">
+<div class="ctl"><div><h6>Lot width</h6><div class="seg" data-k="w"><button data-v="25">25 ft</button><button data-v="35" class="on">35 ft</button><button data-v="50">50 ft</button></div></div>
+<div><h6>Storeys</h6><div class="seg" data-k="s"><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="3">3</button></div></div>
+<div><h6>Style</h6><div class="seg" data-k="y"><button data-v="trad" class="on">Traditional</button><button data-v="mod">Modern</button><button data-v="wc">West Coast</button></div></div>
+<div><h6>Extras</h6><div style="display:grid;gap:10px"><div class="sw" data-k="b"><i></i>Legal basement suite</div><div class="sw on" data-k="g"><i></i>Attached garage</div></div></div>
+<div><h6>How do you want to build?</h6><div class="seg" data-k="m"><button data-v="1" class="on">I pay builder's cost</button><button data-v="2">Bank draws</button><button data-v="3">Builder finances</button></div></div></div>
+<div><div class="stage3"><svg id="hs" viewBox="0 0 640 380"></svg></div>
+<div class="readout"><div><b id="o1">0</b><span>sq ft footprint</span></div><div><b id="o2">0</b><span>sq ft above ground, rough</span></div><div><b id="o3">0</b><span>storeys</span></div></div>
+<p style="font-size:.82rem;color:var(--mute);margin:10px 0 16px">Rough numbers for a sketch. Steve confirms everything on your actual lot.</p>
+<a class="btn btn-dark" id="send" href="mailto:steve.blumer@gmail.com">Send this plan to Steve</a> <a class="btn btn-line" href="tel:+14039230015">Or call 403-923-0015</a></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="contact reveal">
+<div><div class="eyebrow" style="color:#e2a571">Start here</div><h2 style="margin-top:12px">Tell Steve about <em>your project.</em></h2><p>Lot address, rough size, and when you want to start. He'll call you back himself.</p></div>
+<div style="display:grid;gap:12px;align-content:center"><a class="btn btn-cu" href="tel:+14039230015">Call 403-923-0015</a><a class="btn" style="background:#26231f;color:var(--paper)" href="contact.html">Send your lot or plans</a></div>
+</div></div></section>
+<footer><div class="wrap">Blumer Homes, Calgary, Alberta · <a href="tel:+14039230015">403-923-0015</a> · <a href="mailto:steve.blumer@gmail.com">steve.blumer@gmail.com</a><br>
+<span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Our work</a><a href="plan-your-build.html">Plan your build</a><a href="how-we-build.html">How we build</a><a href="areas.html">Areas</a><a href="about.html">About</a><a href="contact.html">Contact</a></span><br>
+Member of the RMWB Approved Builders List and the National Home Warranty program.</div></footer>
+<a class="btn btn-dark mcall" href="tel:+14039230015">Call Steve</a><div class="lb" id="lb"><img alt=""></div>
+<script src="assets/magic.js"></script><script>
+// carousel
+const car=document.querySelector('.car');if(car){const qs=[...car.querySelectorAll('.q')],dots=document.querySelector('.dots');let i=0;
+qs.forEach((_,k)=>{const b=document.createElement('b');b.onclick=()=>go(k);dots.appendChild(b)});
+function go(k){i=k;qs.forEach((q,j)=>q.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}go(0);setInterval(()=>go((i+1)%qs.length),5200)}
+
+const st={w:35,s:2,y:'trad',b:false,g:true,m:1};const hs=document.getElementById('hs');
+const L=(d,a='',dl=0)=>`<path class="dr" pathLength="1" d="${d}" style="--d:${dl}s" ${a}/>`;
+function draw(){const sc=5.2,GY=270,wpx=Math.min(430,(st.w-6)*sc+60),x0=230-wpx/2+ (st.g?-38:0),h=74,bh=st.s*h,top=GY-bh;let o='';
+ o+=`<rect x="0" y="${GY}" width="640" height="110" fill="#d8c7a8" class="fi" style="--d:.1s"/><line class="dr" pathLength="1" x1="0" y1="${GY}" x2="640" y2="${GY}" stroke="#6b5a3e" stroke-width="2.5" style="--d:0s"/>`;
+ if(st.b)o+=`<rect x="${x0}" y="${GY}" width="${wpx}" height="70" fill="#c9b894" class="fi" style="--d:1s"/>`+L(`M${x0} ${GY}V${GY+70}H${x0+wpx}V${GY}`,'stroke="#6b5a3e" stroke-width="2" fill="none" stroke-dasharray="1" ',.9)+`<rect x="${x0+14}" y="${GY+6}" width="34" height="26" fill="#fff" stroke="#6b5a3e" stroke-width="2" class="fi" style="--d:1.5s"/><text x="${x0+wpx/2}" y="${GY+54}" text-anchor="middle" font-size="13" fill="#4e3f27" class="fi" style="--d:1.6s">Legal basement suite</text>`;
+ o+=`<rect x="${x0}" y="${top}" width="${wpx}" height="${bh}" fill="${st.y==='wc'?'#e9ddc6':'#f6efe2'}" class="fi" style="--d:.5s"/>`+L(`M${x0} ${GY}V${top}H${x0+wpx}V${GY}`,'stroke="#1d1b18" stroke-width="3" fill="none"',.2);
+ if(st.y==='trad')o+=`<polygon points="${x0-12},${top} ${x0+wpx/2},${top-58} ${x0+wpx+12},${top}" fill="#8a6a4f" class="fi" style="--d:.9s"/>`+L(`M${x0-12} ${top}L${x0+wpx/2} ${top-58}L${x0+wpx+12} ${top}Z`,'stroke="#1d1b18" stroke-width="3" fill="none"',.7);
+ if(st.y==='mod')o+=`<rect x="${x0-14}" y="${top-14}" width="${wpx+28}" height="14" fill="#2b2926" class="fi" style="--d:.9s"/>`+L(`M${x0-14} ${top-14}H${x0+wpx+14}V${top}H${x0-14}Z`,'stroke="#1d1b18" stroke-width="3" fill="none"',.7);
+ if(st.y==='wc')o+=`<polygon points="${x0-14},${top} ${x0+wpx+14},${top} ${x0+wpx+14},${top-30} ${x0-14},${top-52}" fill="#b5652b" class="fi" style="--d:.9s"/>`+L(`M${x0-14} ${top}H${x0+wpx+14}V${top-30}L${x0-14} ${top-52}Z`,'stroke="#1d1b18" stroke-width="3" fill="none"',.7)+Array.from({length:Math.floor(wpx/14)},(_,i)=>`<line x1="${x0+8+i*14}" y1="${GY-4}" x2="${x0+8+i*14}" y2="${GY-h+8}" stroke="#a88459" stroke-width="3" class="fi" style="--d:${1+i*.03}s"/>`).join('');
+ const n=Math.max(1,Math.floor(wpx/62));for(let f=0;f<st.s;f++){const fy=GY-(f+1)*h+16;for(let i=0;i<n;i++){const wx=x0+16+i*((wpx-32)/n)+((wpx-32)/n-30)/2;if(f===0&&i===0)continue;o+=`<rect x="${wx}" y="${fy}" width="30" height="34" fill="#cfe3ee" stroke="#1d1b18" stroke-width="2.5" class="fi" style="--d:${1.1+f*.2+i*.08}s"/><line x1="${wx+15}" y1="${fy}" x2="${wx+15}" y2="${fy+34}" stroke="#1d1b18" stroke-width="1.5" class="fi" style="--d:${1.2+f*.2}s"/>`}}
+ o+=`<rect x="${x0+14}" y="${GY-52}" width="26" height="52" fill="#7a4a2a" stroke="#1d1b18" stroke-width="2.5" class="fi" style="--d:1.3s"/>`;
+ if(st.g){const gx=x0+wpx+12;o+=`<rect x="${gx}" y="${GY-64}" width="82" height="64" fill="#f6efe2" class="fi" style="--d:1s"/>`+L(`M${gx} ${GY}V${GY-64}H${gx+82}V${GY}`,'stroke="#1d1b18" stroke-width="3" fill="none"',.8)+`<rect x="${gx+10}" y="${GY-46}" width="62" height="46" fill="#cbbfa9" stroke="#1d1b18" stroke-width="2.5" class="fi" style="--d:1.5s"/>`+[1,2,3].map(i=>`<line x1="${gx+10}" y1="${GY-46+i*11.5}" x2="${gx+72}" y2="${GY-46+i*11.5}" stroke="#1d1b18" stroke-width="1.5" class="fi" style="--d:1.6s"/>`).join('')}
+ o+=`<g class="fi" style="--d:1.8s"><circle cx="560" cy="${GY-18}" r="20" fill="#7aa572"/><rect x="558" y="${GY-6}" width="4" height="10" fill="#6b5a3e"/></g><g class="fi" style="--d:.3s"><circle cx="560" cy="60" r="26" fill="#f4c46b"/></g>`;
+ hs.innerHTML=o;const foot=Math.round((st.w-10)*40),tot=foot*st.s+(st.b?Math.round(foot*.6):0);o1.textContent=foot.toLocaleString();o2.textContent=tot.toLocaleString();o3.textContent=st.s+(st.b?' + suite':'');
+ const ways={1:"I'd pay builder's cost",2:'Bank draws',3:'Builder finances'},nm={trad:'Traditional',mod:'Modern',wc:'West Coast'};
+ const body=`Hi Steve,\n\nI sketched a project on your site:\n- Lot width: ${st.w} ft\n- Storeys: ${st.s}\n- Style: ${nm[st.y]}\n- Legal basement suite: ${st.b?'yes':'no'}\n- Attached garage: ${st.g?'yes':'no'}\n- How I want to build: ${ways[st.m]}\n- Rough size: about ${tot.toLocaleString()} sq ft\n\nMy lot or area:\nMy phone:\n`;
+ send.href='mailto:steve.blumer@gmail.com?subject='+encodeURIComponent('Plan my build: '+st.w+' ft lot, '+st.s+' storey')+'&body='+encodeURIComponent(body)}
+document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=g.dataset.k;st[k]=isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v;draw()}));
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{s.classList.toggle('on');st[s.dataset.k]=s.classList.contains('on');draw()});draw();</script></body></html>

@@ -3,7 +3,7 @@
 import re
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 TEL = 'tel:+14039230015'
-NAV = [('index.html', 'Home'), ('work.html', 'Our work'), ('how-we-build.html', 'How we build'), ('commercial.html', 'Commercial'),
+NAV = [('index.html', 'Home'), ('services.html', 'Services'), ('work.html', 'Our work'), ('plan-your-build.html', 'Plan your build'), ('how-we-build.html', 'How we build'),
        ('areas.html', 'Areas'), ('about.html', 'About'), ('contact.html', 'Contact')]
 
 EXTRA = r"""
@@ -73,11 +73,6 @@ EXTRA = r"""
 """
 
 JS = r"""
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal,.clip,.bars,.curve,.map').forEach(el=>io.observe(el));
-// count up
-document.querySelectorAll('[data-count]').forEach(el=>{const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const end=+el.dataset.count;let t0=null;
-const step=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1600);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(el.dataset.suf||'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});o.observe(el)});
 // carousel
 const car=document.querySelector('.car');if(car){const qs=[...car.querySelectorAll('.q')],dots=document.querySelector('.dots');let i=0;
 qs.forEach((_,k)=>{const b=document.createElement('b');b.onclick=()=>go(k);dots.appendChild(b)});
@@ -90,7 +85,7 @@ def page(fn, title, desc, body, js=''):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONTS}
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"></head><body>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"></head><body>
 <div class="preview">Private preview built for Steve Blumer by NetClicks by Ari. Real photos and words from the old blumerhomes.ca.</div>
 <header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links">{nav}</div><a class="navcall" href="{TEL}">403-923-0015</a></nav></div></header>
 {body}
@@ -98,7 +93,7 @@ def page(fn, title, desc, body, js=''):
 <span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</span><br>
 Member of the RMWB Approved Builders List and the National Home Warranty program.</div></footer>
 <a class="btn btn-dark mcall" href="{TEL}">Call Steve</a><div class="lb" id="lb"><img alt=""></div>
-<script>{JS}{js}</script></body></html>""")
+<script src="assets/magic.js"></script><script>{JS}{js}</script></body></html>""")
 
 CTA = f"""<section style="padding-top:0"><div class="wrap"><div class="contact reveal">
 <div><div class="eyebrow" style="color:#e2a571">Start here</div><h2 style="margin-top:12px">Tell Steve about <em>your project.</em></h2><p>Lot address, rough size, and when you want to start. He'll call you back himself.</p></div>
@@ -260,5 +255,6 @@ page('contact.html', 'Contact Steve Blumer | Blumer Homes', 'Call Steve Blumer a
 <textarea name="msg" placeholder="Size, timing, budget, anything else" style="background:var(--paper);color:var(--ink);border-color:var(--line)"></textarea>
 <button class="btn btn-cu" type="submit" style="border:0;cursor:pointer">Send to Steve</button></form></div></section>""",
 """document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:steve.blumer@gmail.com?subject='+encodeURIComponent('New project: '+d.get('type'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nProject: ${d.get('type')}\\nLot: ${d.get('lot')}\\n\\n${d.get('msg')}`)};""")
+exec(open('more.py').read())
 open('assets/extra.css', 'w').write(EXTRA)
 print('built')
