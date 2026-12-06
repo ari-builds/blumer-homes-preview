@@ -64,7 +64,7 @@ SERV = {
    inc=['Design and drawings for the new layout', 'Permits and inspections', 'Demolition and rebuild of the affected areas', 'One point of contact from start to finish'],
    steps=[('Walk the house', 'What you want and what the structure allows.'), ('Design', 'Plans that fit your home and budget.'), ('Permits', 'Drawings and approvals.'), ('Build', 'Trades and supervision to completion.')],
    faq=[('Garage suites?', 'Yes. Garage suites and additions are common projects.'), ('Do I move out?', 'It depends on scope. Steve tells you before you commit.'), ('Small jobs?', 'This is for larger renovations, not small repairs.')]),
- 'commercial-builds': dict(n='Commercial and clubhouses', ic='comm', img='comm-5', short='Clubhouses, cafes and more.',
+ 'commercial-builds': dict(n='Commercial and clubhouses', ic='comm', img='comm-2', short='Clubhouses, cafes and more.',
    intro='The same project management on commercial work: the Glenmore Sailing Club renovation, the Calgary Yacht Club clubhouse and the Good Earth Cafe second floor.',
    inc=['Renovations that keep the original design', 'New clubhouse builds from an architect\'s plans', 'Interior fit-outs, including a new commercial kitchen', 'A 10,000 sq ft church currently underway'],
    steps=[('Brief', 'What the building needs to do.'), ('Plans', 'Your architect\'s, or Blumer Homes designs it.'), ('Approvals', 'Permits and inspections.'), ('Build', 'Managed to your budget.')],

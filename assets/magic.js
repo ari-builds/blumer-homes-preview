@@ -48,5 +48,7 @@ $$('.walk').forEach(w=>{const fr=$$('.wf',w),dot=$('.wdot',w),rooms=$$('.wroom',
 
 /* 4. scroll timeline */
 $$('.tl').forEach(tl=>{const fill=$('.fill',tl),its=$$('.it',tl);const f=()=>{const r=tl.getBoundingClientRect(),mid=innerHeight*.6;fill.style.height=cl((mid-r.top)/r.height)*100+'%';its.forEach(it=>it.classList.toggle('on',it.getBoundingClientRect().top<mid))};addEventListener('scroll',f,{passive:true});f()});
+/* 6. range before/after with idle wiggle */
+$$('.ba2').forEach(b=>{const r=$('input',b);let idle=true,t0=performance.now();r.oninput=()=>{idle=false;b.style.setProperty('--p',r.value+'%')};const lp=t=>{if(idle){const v=50+30*Math.sin((t-t0)/1300);b.style.setProperty('--p',v+'%');r.value=v}requestAnimationFrame(lp)};requestAnimationFrame(lp)});
 /* 5. count-up bars etc handled by CSS; lightbox helper */
 })();
