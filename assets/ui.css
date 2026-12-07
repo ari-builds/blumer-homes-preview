@@ -35,3 +35,9 @@
 @media(max-width:860px){.w-stick{grid-template-columns:1fr!important;grid-template-rows:1fr!important}
  .plan{display:block!important;position:absolute;top:28px;right:10px;width:120px;padding:6px!important;z-index:5;border-radius:14px!important;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}.plan h5{display:none}.wroom{font-size:0!important}}
 @media(max-width:900px){.c1,.c2,.c3{display:inline-flex!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:6px 4px 0!important;transform:none!important}}
+
+/* Tap targets: every text link at least 44px tall on phones (audit fix Dec 7) */
+@media (max-width:760px){
+  footer a, .navcall, header .links a, .eyebrow a, a[href^="tel:"], a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+  footer{line-height:1.9}
+}
