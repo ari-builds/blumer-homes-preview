@@ -41,3 +41,4 @@
   footer a, .navcall, header .links a, .eyebrow a, a[href^="tel:"], a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
   footer{line-height:1.9}
 }
+@media (max-width:760px){ .faq button, .faq summary, details summary{min-height:44px;padding-top:10px;padding-bottom:10px} }
