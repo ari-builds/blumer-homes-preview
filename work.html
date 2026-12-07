@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Our work | Blumer Homes Calgary</title><meta name="description" content="Custom homes, infill, kitchens and commercial projects built by Blumer Homes in Calgary and across Alberta.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"></head><body>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"><link rel="stylesheet" href="assets/ui.css"></head><body data-site="blumer">
 <div class="preview">Private preview built for Steve Blumer by NetClicks by Ari. Real photos and words from the old blumerhomes.ca.</div>
 <header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links"><a href="services.html">Services</a><a href="work.html" class=on>Our work</a><a href="plan-your-build.html">Plan your build</a><a href="how-we-build.html">How we build</a><a href="areas.html">Areas</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a class="navcall" href="tel:+14039230015">403-923-0015</a></nav></div></header>
 
@@ -32,4 +32,4 @@ ch.forEach(c=>c.onclick=()=>{ch.forEach(x=>x.classList.remove('on'));c.classList
 const lb=document.getElementById('lb');let cur=0;lb.innerHTML='<img alt=""><p></p><div class="nav"><button id="pv">←</button><button id="nx">→</button><button id="cl">✕</button></div>';
 const vis=()=>fs.filter(g=>!g.classList.contains('out'));function open(i){const v=vis();cur=(i+v.length)%v.length;lb.querySelector('img').src=v[cur].querySelector('img').src;lb.querySelector('p').textContent=v[cur].querySelector('figcaption').textContent;lb.classList.add('on')}
 fs.forEach(g=>g.onclick=()=>open(vis().indexOf(g)));pv.onclick=e=>{e.stopPropagation();open(cur-1)};nx.onclick=e=>{e.stopPropagation();open(cur+1)};cl.onclick=()=>lb.classList.remove('on');
-lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1);if(e.key==='Escape')lb.classList.remove('on')});</script></body></html>
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1);if(e.key==='Escape')lb.classList.remove('on')});</script><script src="assets/ui.js" defer></script></body></html>

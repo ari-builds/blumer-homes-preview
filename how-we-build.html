@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>How we build | Blumer Homes</title><meta name="description" content="Three ways to build with Blumer Homes: project management at builder's cost, bank draws, or builder financing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"></head><body>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"><link rel="stylesheet" href="assets/ui.css"></head><body data-site="blumer">
 <div class="preview">Private preview built for Steve Blumer by NetClicks by Ari. Real photos and words from the old blumerhomes.ca.</div>
 <header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links"><a href="services.html">Services</a><a href="work.html">Our work</a><a href="plan-your-build.html">Plan your build</a><a href="how-we-build.html" class=on>How we build</a><a href="areas.html">Areas</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a class="navcall" href="tel:+14039230015">403-923-0015</a></nav></div></header>
 
@@ -55,4 +55,4 @@ function setMode(m){mode=m;document.querySelectorAll('#tabs .chip').forEach((c,i
 document.querySelectorAll('.flow .path').forEach(p=>p.style.stroke=M[m].paths.includes(p.id)?'#b5652b':'#d9cfbf');coins.innerHTML='';
 M[m].paths.forEach((id,k)=>{for(let j=0;j<3;j++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',6);c.setAttribute('class','coin');c.dataset.p=id;c.dataset.o=j/3+k*.13;coins.appendChild(c)}})}
 document.querySelectorAll('#tabs .chip').forEach((c,i)=>c.onclick=()=>setMode(i));setMode(0);
-function tick(t){[...coins.children].forEach(c=>{const p=document.getElementById(c.dataset.p),L=p.getTotalLength(),u=((t/2600)+ +c.dataset.o)%1,pt=p.getPointAtLength(u*L);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)});requestAnimationFrame(tick)}requestAnimationFrame(tick);</script></body></html>
+function tick(t){[...coins.children].forEach(c=>{const p=document.getElementById(c.dataset.p),L=p.getTotalLength(),u=((t/2600)+ +c.dataset.o)%1,pt=p.getPointAtLength(u*L);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)});requestAnimationFrame(tick)}requestAnimationFrame(tick);</script><script src="assets/ui.js" defer></script></body></html>

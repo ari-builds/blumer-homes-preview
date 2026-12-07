@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Plan your build | Blumer Homes</title><meta name="description" content="Sketch your home: lot width, storeys, style, basement suite and garage. Send the plan to Steve.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"></head><body>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"><link rel="stylesheet" href="assets/ui.css"></head><body data-site="blumer">
 <div class="preview">Private preview built for Steve Blumer by NetClicks by Ari. Real photos and words from the old blumerhomes.ca.</div>
 <header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links"><a href="services.html">Services</a><a href="work.html">Our work</a><a href="plan-your-build.html" class=on>Plan your build</a><a href="how-we-build.html">How we build</a><a href="areas.html">Areas</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a class="navcall" href="tel:+14039230015">403-923-0015</a></nav></div></header>
 
@@ -50,4 +50,4 @@ function draw(){const sc=5.2,GY=270,wpx=Math.min(430,(st.w-6)*sc+60),x0=230-wpx/
  const body=`Hi Steve,\n\nI sketched a project on your site:\n- Lot width: ${st.w} ft\n- Storeys: ${st.s}\n- Style: ${nm[st.y]}\n- Legal basement suite: ${st.b?'yes':'no'}\n- Attached garage: ${st.g?'yes':'no'}\n- How I want to build: ${ways[st.m]}\n- Rough size: about ${tot.toLocaleString()} sq ft\n\nMy lot or area:\nMy phone:\n`;
  send.href='mailto:steve.blumer@gmail.com?subject='+encodeURIComponent('Plan my build: '+st.w+' ft lot, '+st.s+' storey')+'&body='+encodeURIComponent(body)}
 document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=g.dataset.k;st[k]=isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v;draw()}));
-document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{s.classList.toggle('on');st[s.dataset.k]=s.classList.contains('on');draw()});draw();</script></body></html>
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{s.classList.toggle('on');st[s.dataset.k]=s.classList.contains('on');draw()});draw();</script><script src="assets/ui.js" defer></script></body></html>
