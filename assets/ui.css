@@ -42,3 +42,28 @@
   footer{line-height:1.9}
 }
 @media (max-width:760px){ .faq button, .faq summary, details summary{min-height:44px;padding-top:10px;padding-bottom:10px} }
+
+/* Real phone tap targets: covers chat FAQ question buttons, links and controls */
+@media (max-width:760px){
+  a:not(.ac):not(.scard), button{display:inline-flex;align-items:center;min-height:44px}
+  summary{min-height:44px;padding-top:10px;padding-bottom:10px}
+  .mnav-cta{justify-content:center}
+  .cw-x,.cw-in button{min-width:44px;justify-content:center}
+  .cw-chips button{padding-top:10px;padding-bottom:10px}
+  .cw-pan{transform:none}
+  .wroom{font-size:13px!important;color:transparent!important}
+}
+
+/* Readability floor: no visible text below 13px */
+.eyebrow,.cw-note,.cw-top small,.way .tag,.plan h5,.ctl h6,.rb-stages span,.readout span,.wroom{font-size:13px}
+.plan p,.bars p,.flow p,.flow .sub,.curve text,.map text,figcaption{font-size:13px!important}
+
+/* mailto form confirmation (index/contact + plan-your-build) */
+.f-sent>:not(.f-confirm){display:none!important}
+.f-confirm{display:grid;gap:12px;align-items:start;text-align:left;padding:4px 0}
+.f-confirm .f-check{width:46px;height:46px;border-radius:50%;background:var(--cu);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.15rem}
+.f-confirm h3{font-family:Fraunces,serif;font-size:1.5rem;line-height:1.2;margin:6px 0 0;color:inherit}
+.f-confirm p{color:inherit;opacity:.78;margin:0;max-width:44ch}
+.f-confirm .btn{justify-content:center;width:100%;min-height:52px;font-size:1.05rem;text-align:center}
+.f-confirm .f-copy{background:#fff;color:var(--ink);border:1.5px solid var(--line);cursor:pointer}
+.f-confirm .f-copy.is-copied{background:#e9f5ec;border-color:#7aa572;color:#2f6b3a}

@@ -1,10 +1,27 @@
 #!/usr/bin/env python3
 """Builds every page of the Blumer Homes preview from shared parts."""
-import re
+import re, json, glob, urllib.parse
+SITE = 'https://ari-builds.github.io/blumer-homes-preview/'
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 TEL = 'tel:+14039230015'
 NAV = [('index.html', 'Home'), ('services.html', 'Services'), ('work.html', 'Our work'), ('plan-your-build.html', 'Plan your build'), ('how-we-build.html', 'How we build'),
        ('areas.html', 'Areas'), ('about.html', 'About'), ('contact.html', 'Contact')]
+
+GC_LD = json.dumps({
+    "@context": "https://schema.org", "@type": "GeneralContractor", "name": "Blumer Homes",
+    "telephone": "+1-403-923-0015", "email": "steve.blumer@gmail.com", "url": SITE,
+    "areaServed": [{"@type": "City", "name": n} for n in ["Calgary", "Fort McMurray", "Strathmore", "High River"]],
+    "founder": {"@type": "Person", "name": "Steve Blumer"}})
+GC = '<script type="application/ld+json">' + GC_LD + '</script>'
+
+def crumb_ld(items):
+    return '<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + h}
+                            for i, (n, h) in enumerate(items)]}) + '</script>'
+
+def MAP(q, z=10):
+    return f'<div class="map-emb reveal"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {q}" src="https://www.google.com/maps?q={urllib.parse.quote_plus(q)}&z={z}&output=embed"></iframe></div>'
 
 EXTRA = r"""
 .phero{padding:70px 0 34px}.phero h1{font-size:clamp(2.4rem,5vw,3.9rem);max-width:17ch}.phero p{color:var(--mute);font-size:1.15rem;max-width:56ch;margin-top:16px}
@@ -108,7 +125,7 @@ marq = '<div class="marq"><div>' + ''.join(f'<span>{p}</span>' for p in ['West C
 b = b.replace('<section id="ways">', marq + '<section id="ways">', 1)
 b = b.replace('<div class="head reveal"><div class="eyebrow">Recent work</div>', '<div class="head reveal"><div class="eyebrow">Recent work · <a href="work.html">see all</a></div>')
 page('index.html', "Blumer Homes | Custom homes and infill in Calgary, built at builder's cost",
-     "Steve Blumer has planned, designed and built custom homes in Calgary for 34 years. You pay builder's cost. He manages everything.", b, open('/tmp/bl.js').read())
+     "Steve Blumer has planned, designed and built custom homes in Calgary for 34 years. You pay builder's cost. He manages everything.", GC + b, open('/tmp/bl.js').read())
 
 # ---------- work ----------
 P = [('hero', 'Contemporary Infill', 'homes'), ('modern-3storey', 'West Coast Modern', 'homes'), ('walnut-kitchen', 'Walnut Kitchen', 'kitchens'),
@@ -182,24 +199,21 @@ M[m].paths.forEach((id,k)=>{for(let j=0;j<3;j++){const c=document.createElementN
 document.querySelectorAll('#tabs .chip').forEach((c,i)=>c.onclick=()=>setMode(i));setMode(0);
 function tick(t){[...coins.children].forEach(c=>{const p=document.getElementById(c.dataset.p),L=p.getTotalLength(),u=((t/2600)+ +c.dataset.o)%1,pt=p.getPointAtLength(u*L);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)});requestAnimationFrame(tick)}requestAnimationFrame(tick);""")
 
-# ---------- commercial ----------
-page('commercial.html', 'Commercial construction | Blumer Homes', 'Clubhouses, cafes and multi-unit projects managed by Blumer Homes in Calgary.', f"""
-<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Commercial</div><div class="eyebrow">Commercial</div><h1>Clubhouses, cafes <em>and bigger.</em></h1><p>The same project management, on commercial and multi-unit work.</p></div></section>
-<section style="padding-top:0"><div class="wrap">
-<div class="story"><div class="pic"><img class="clip" src="img/comm-2.jpg" alt="Glenmore Sailing Club"></div><div class="reveal"><div class="eyebrow">Glenmore Reservoir</div><h2 style="margin:8px 0 12px">Glenmore Sailing Club</h2><p style="color:var(--mute)">Managed the $200,000 renovation that brought the original building into the 21st century. The transitional look was designed by a club member, who happens to be an architect.</p><ul><li>New commercial kitchen</li><li>New floors, doors and windows</li><li>Kept the original building design</li></ul></div></div>
-<div class="story"><div class="pic"><img class="clip" src="img/comm-6.jpg" alt="Calgary Yacht Club"></div><div class="reveal"><div class="eyebrow">Chestermere Lake</div><h2 style="margin:8px 0 12px">Calgary Yacht Club</h2><p style="color:var(--mute)">Managed the build of the new clubhouse by Lake Chestermere. The traditional design was done by a club member, also an architect.</p><ul><li>New clubhouse build</li><li>Worked from the club's architect's design</li></ul></div></div>
-<div class="story"><div class="pic"><div class="ba2" style="--p:50%"><img src="img/comm-4.jpg" alt="Good Earth Cafe after"><img class="b" src="img/comm-5.jpg" alt="Goodies Deli before"><span class="l1">BEFORE</span><span class="l2">AFTER</span><i></i><input type="range" min="0" max="100" value="50" aria-label="Before and after"></div></div><div class="reveal"><div class="eyebrow">Glenmore Landing</div><h2 style="margin:8px 0 12px">Good Earth Cafe</h2><p style="color:var(--mute)">Completed the renovation for Goodies Deli and Cafe, now the Good Earth Cafe. Blumer Homes designed a second floor and fit it into the original layout.</p><ul><li>Second floor designed by Blumer Homes</li><li>Built into the existing layout</li></ul></div></div>
-</div></section>
-<section class="build"><div class="wrap two"><div class="reveal"><div class="eyebrow">Now underway</div><h2 style="margin:10px 0 14px">Bigger projects <em>in progress.</em></h2><p style="color:var(--mute)">A 10,000 sq ft church is underway, and an 8-unit multi-family project is waiting on permits. Townhomes and multi-unit work is exactly what Steve wants more of.</p></div>
-<div class="counts"><div class="reveal"><b data-count="10000">0</b><span>sq ft church underway</span></div><div class="reveal"><b data-count="8">0</b><span>unit project in permits</span></div><div class="reveal"><b data-count="14">0</b><span>homes built in one year</span></div></div></div></section>
-{CTA}""")
+# ---------- commercial (redirect to the service page) ----------
+open('commercial.html', 'w').write(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Commercial construction | Blumer Homes</title>
+<meta http-equiv="refresh" content="0;url=service-commercial-builds.html">
+<link rel="canonical" href="{SITE}service-commercial-builds.html"></head><body>
+<p>This page has moved. <a href="service-commercial-builds.html">Continue to Commercial and clubhouses</a>.</p>
+</body></html>""")
 
 # ---------- areas ----------
 def axy(lat, lon):  # Alberta-ish projection
     return (60 + (lon + 120) * 34, 30 + (60 - lat) * 46)
 prov = [(-120, 60), (-110, 60), (-110, 49), (-114.06, 49), (-114.7, 49.6), (-115.2, 50.5), (-116.4, 51.4), (-117.5, 52.2), (-118.4, 53), (-120, 53.8)]
 poly = ' '.join(f'{x:.0f},{y:.0f}' for x, y in (axy(la, lo) for lo, la in prov))
-cities = {'Calgary': (51.05, -114.07), 'Fort McMurray': (56.73, -111.38), 'Strathmore': (51.04, -113.4), 'High River': (50.58, -113.87), 'Chestermere': (51.05, -113.82), 'Edmonton': (53.55, -113.49)}
+cities = {'Calgary': (51.05, -114.07), 'Fort McMurray': (56.73, -111.38), 'Strathmore': (51.04, -113.4), 'High River': (50.58, -113.87), 'Chestermere': (51.05, -113.82)}
 cx, cy = axy(*cities['Calgary']); fx, fy = axy(*cities['Fort McMurray'])
 pins = ''.join(f'<circle class="pin{" home" if c=="Calgary" else ""}" cx="{axy(*v)[0]:.0f}" cy="{axy(*v)[1]:.0f}" r="{7 if c=="Calgary" else 4.5}"/><text x="{axy(*v)[0]+9:.0f}" y="{axy(*v)[1]+(14 if c in ("Chestermere","High River") else -6):.0f}">{c}</text>' for c, v in cities.items())
 amap = f'<div class="map"><svg viewBox="0 0 470 560"><polygon class="prov" points="{poly}"/><path class="route" d="M{cx:.0f} {cy:.0f} Q {cx+120:.0f} {(cy+fy)/2:.0f} {fx:.0f} {fy:.0f}"/>{pins}<circle class="pulse" cx="{cx:.0f}" cy="{cy:.0f}" r="8"/></svg></div>'
@@ -209,8 +223,9 @@ AREAS = {
  'fort-mcmurray': ('Fort McMurray', 'house-winter', 'Rebuilding homes in Fort McMurray, as an approved builder.', 'Blumer Homes is on the Government of Alberta RMWB Approved Builders List and helped Fort McMurray families rebuild after the fire. A replica of the home you lost, or an upgraded version: either way, built the way you want it.',
    [('Approved builder', 'Member of the RMWB Approved Builders List.'), ('Replica or upgrade', 'Rebuild the home you had, or the one you wish you had.'), ('Nearly 3,000 sq ft build', 'Custom site-built cabinets, open tread stairs, a 9 ft steam shower and a deck with a hot tub and fireplace.'), ('Warranty', 'National Home Warranty program member.')]),
  'southern-alberta': ('Strathmore, High River and Chestermere', 'traditional', 'Custom homes and larger projects across southern Alberta.', 'Steve has built in Strathmore, High River and around Chestermere, and as far as Thompson, Manitoba. If the project is big enough, location isn\'t the problem.',
-   [('Strathmore and High River', 'Custom homes for families who want more space than the city allows.'), ('Chestermere', 'Including the new Calgary Yacht Club clubhouse on the lake.'), ('Larger projects', 'Townhomes and multi-unit anywhere in Alberta.'), ('Same model', 'Project management at builder\'s cost, wherever you build.')]),
+   [('Strathmore and High River', 'Custom homes for families who want more space than the city allows.'), ('Chestermere', 'Including the new Calgary Yacht Club clubhouse on the lake.'), ('Larger projects', 'Townhomes and multi-unit work outside Calgary when the project fits, like Fort McMurray.'), ('Same model', 'Project management at builder\'s cost, wherever you build.')]),
 }
+AREA_MAP = {'calgary-inner-city': 'Calgary, Alberta', 'fort-mcmurray': 'Fort McMurray, Alberta', 'southern-alberta': 'High River, Alberta'}
 cards = ''.join(f'<a class="ac reveal" href="{k}.html"><img src="img/{v[1]}.jpg" alt="{v[0]}"><div><h3>{v[0]}</h3><p>{v[2]}</p><span>See {v[0].split(",")[0]} →</span></div></a>' for k, v in AREAS.items())
 page('areas.html', 'Where we build | Blumer Homes', 'Blumer Homes builds in Calgary\'s inner city, Fort McMurray, Strathmore, High River, Chestermere and across Alberta.', f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Areas</div><div class="eyebrow">Where we build</div><h1>Calgary first. <em>Alberta when it's the right project.</em></h1></div></section>
@@ -218,12 +233,13 @@ page('areas.html', 'Where we build | Blumer Homes', 'Blumer Homes builds in Calg
 <section style="padding-top:0"><div class="wrap"><div class="cards3">{cards}</div></div></section>{CTA}""")
 for k, (name, img, sub, intro, facts) in AREAS.items():
     fx_ = ''.join(f'<div class="reveal"><b>{a}</b><span>{b}</span></div>' for a, b in facts)
-    page(f'{k}.html', f'{name} home builder | Blumer Homes', sub, f"""
+    page(f'{k}.html', f'{name} home builder | Blumer Homes', sub, GC + crumb_ld([('Home', 'index.html'), ('Areas', 'areas.html'), (name, f'{k}.html')]) + f"""
 <section class="phero"><div class="wrap two" style="align-items:end"><div><div class="crumb"><a href="index.html">Home</a> / <a href="areas.html">Areas</a> / {name}</div><div class="eyebrow">{name}</div><h1>{sub.split('.')[0]}.</h1><p>{intro}</p>
 <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn btn-dark" href="{TEL}">Call Steve</a><a class="btn btn-line" href="work.html">See the work</a></div></div>
 <img class="clip" src="img/{img}.jpg" alt="{name}" style="border-radius:22px;aspect-ratio:4/3;object-fit:cover"></div></section>
 <section class="build"><div class="wrap"><div class="facts">{fx_}</div></div></section>
-<section><div class="wrap two"><div class="reveal"><div class="eyebrow">How it works here</div><h2 style="margin:10px 0 14px">Three ways to build, <em>same as Calgary.</em></h2><p style="color:var(--mute)">Project management at builder's cost, bank draws, or builder financing. <a href="how-we-build.html">See how each one works.</a></p></div>{amap}</div></section>{CTA}""")
+<section><div class="wrap two"><div class="reveal"><div class="eyebrow">How it works here</div><h2 style="margin:10px 0 14px">Three ways to build, <em>same as Calgary.</em></h2><p style="color:var(--mute)">Project management at builder's cost, bank draws, or builder financing. <a href="how-we-build.html">See how each one works.</a></p></div>{amap}</div></section>
+<section style="padding-top:0"><div class="wrap">{MAP(AREA_MAP[k], 10)}</div></section>{CTA}""")
 
 # ---------- about ----------
 quotes = [('Cozy and beautiful', 'Steve, thank you for building such a cozy and beautiful house for us! We are very happy here and our house quickly became our home. It was a pleasure to deal with you!', 'Scott, Lisa and Elie'),
@@ -231,7 +247,7 @@ quotes = [('Cozy and beautiful', 'Steve, thank you for building such a cozy and 
           ('Love our house', 'We absolutely love our house! The design is beautiful and we love how much natural light comes in. Steve has been great to work with!', 'Taryn and Alistair'),
           ('Very high quality', "Steve's attention to detail and commitment to use best in class tradespeople results in homes of very high quality. Without hesitation, I would recommend Steve and will most definitely build another home with him in the future.", 'Chris')]
 qhtml = ''.join(f'<div class="q"><div class="eyebrow">{a}</div><p style="margin-top:10px">"{b}"</p><span>{c}</span></div>' for a, b, c in quotes)
-page('about.html', 'About Steve Blumer | Blumer Homes', 'Steve Blumer has 34 years of planning, designing and building custom homes in Calgary. Designer Rosanne Fleury has a Masters in Design.', f"""
+page('about.html', 'About Steve Blumer | Blumer Homes', 'Steve Blumer has 34 years of planning, designing and building custom homes in Calgary. Designer Rosanne Fleury has a Masters in Design.', GC + f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / About</div><div class="eyebrow">The full story</div><h1>The personal touch <em>big builders can't give you.</em></h1>
 <p>Blumer Homes is a Calgary builder and renovator with an unwavering commitment to quality, detail and customer service. Homes that are a source of pride for years to come.</p></div></section>
 <section style="padding-top:0"><div class="wrap counts"><div class="reveal"><b data-count="34">0</b><span>years building in Alberta</span></div><div class="reveal"><b data-count="14">0</b><span>homes built in a single year</span></div><div class="reveal"><b data-count="3">0</b><span>ways to build with Steve</span></div></div></section>
@@ -244,7 +260,7 @@ page('about.html', 'About Steve Blumer | Blumer Homes', 'Steve Blumer has 34 yea
 {CTA}""")
 
 # ---------- contact ----------
-page('contact.html', 'Contact Steve Blumer | Blumer Homes', 'Call Steve Blumer at 403-923-0015 or send your lot and plans.', f"""
+page('contact.html', 'Contact Steve Blumer | Blumer Homes', 'Call Steve Blumer at 403-923-0015 or send your lot and plans.', GC + f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Contact</div><div class="eyebrow">Start here</div><h1>Tell Steve about <em>your project.</em></h1><p>He'll call you back himself. No sales team.</p></div></section>
 <section style="padding-top:10px"><div class="wrap two" style="align-items:start">
 <div class="ways3 reveal"><a href="{TEL}">Call Steve<small>403-923-0015</small><span>→</span></a><a href="mailto:steve.blumer@gmail.com">Email<small>steve.blumer@gmail.com</small><span>→</span></a><a href="how-we-build.html">Not sure how it works?<small>See the three ways to build</small><span>→</span></a></div>
@@ -253,8 +269,12 @@ page('contact.html', 'Contact Steve Blumer | Blumer Homes', 'Call Steve Blumer a
 <select name="type" style="background:var(--paper);color:var(--ink);border-color:var(--line)"><option>New custom home</option><option>Infill or duplex</option><option>Townhomes or multi-unit</option><option>Large renovation</option><option>Commercial</option><option>Fort McMurray rebuild</option></select>
 <input name="lot" placeholder="Lot address or area" style="background:var(--paper);color:var(--ink);border-color:var(--line)">
 <textarea name="msg" placeholder="Size, timing, budget, anything else" style="background:var(--paper);color:var(--ink);border-color:var(--line)"></textarea>
-<button class="btn btn-cu" type="submit" style="border:0;cursor:pointer">Send to Steve</button></form></div></section>""",
+<button class="btn btn-cu" type="submit" style="border:0;cursor:pointer">Send to Steve</button></form></div></section>
+<section style="padding-top:0"><div class="wrap">{MAP('Calgary, Alberta', 10)}</div></section>""",
 """document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:steve.blumer@gmail.com?subject='+encodeURIComponent('New project: '+d.get('type'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nProject: ${d.get('type')}\\nLot: ${d.get('lot')}\\n\\n${d.get('msg')}`)};""")
 exec(open('more.py').read())
 open('assets/extra.css', 'w').write(EXTRA)
+urls = ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in sorted(glob.glob('*.html')))
+open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+open('robots.txt', 'w').write('User-agent: *\nDisallow: /\nSitemap: ' + SITE + 'sitemap.xml\n')
 print('built')

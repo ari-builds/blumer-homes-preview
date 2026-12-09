@@ -31,3 +31,29 @@ w.querySelector('form').onsubmit=e=>{e.preventDefault();send(inp.value)};w.query
 })();
 /* smooth inertia scroll, same settings Azends uses (Lenis lerp .1) */
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer:coarse)').matches)return;const s=document.createElement('script');s.src='https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';s.onload=()=>{const l=new Lenis({lerp:.1});const raf=t=>{l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);window.__lenis=l};document.head.appendChild(s)})();
+/* ---- mailto forms: validate, attempt mailto, show inline confirmation ---- */
+(function(){
+const d=document,TEL='tel:+14039230015';
+const mailBody=h=>{try{const q=h.indexOf('?');return q<0?'':(new URLSearchParams(h.slice(q+1)).get('body')||'')}catch(e){return''}};
+async function copyText(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
+  const ta=d.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;left:-1000px;opacity:0';d.body.appendChild(ta);ta.select();let ok=false;try{ok=d.execCommand('copy')}catch(e){}ta.remove();return ok}
+function panel(text){const p=d.createElement('div');p.className='f-confirm';p.setAttribute('role','status');
+  p.innerHTML='<div class="f-check" aria-hidden="true">✓</div><h3>Your message is ready in your email app.</h3><p>If nothing opened, call Steve or copy your details and send them from any email or text.</p><a class="btn btn-cu" href="'+TEL+'">Call Steve: 403-923-0015</a><button type="button" class="btn f-copy">Copy my details</button>';
+  const c=p.querySelector('.f-copy');c.addEventListener('click',async()=>{const ok=await copyText(text);const old=c.textContent;c.textContent=ok?'Copied':'Copy failed';c.classList.toggle('is-copied',ok);c.disabled=true;setTimeout(()=>{c.textContent=old;c.classList.remove('is-copied');c.disabled=false},1900)});
+  return p}
+function compose(form){const get=n=>{const el=form.elements[n];return el?String(el.value||'').trim():''};const lines=[];
+  if(get('name'))lines.push('Name: '+get('name'));if(get('phone'))lines.push('Phone: '+get('phone'));if(get('type'))lines.push('Project: '+get('type'));if(get('lot'))lines.push('Lot: '+get('lot'));if(get('msg'))lines.push('\n'+get('msg'));
+  return {body:lines.join('\n'),type:get('type')}}
+function enhance(form){if(form.dataset.mailtoReady)return;form.dataset.mailtoReady='1';
+  const required=[...form.querySelectorAll('[required]')];required.forEach(el=>el.addEventListener('input',()=>el.setCustomValidity('')));
+  form.onsubmit=function(e){e.preventDefault();let ok=true;
+    required.forEach(el=>{if(!el.value.trim()){el.setCustomValidity('Please fill in this field.');ok=false}else el.setCustomValidity('')});
+    if(!ok||!form.checkValidity()){form.reportValidity();return}
+    const c=compose(form),url='mailto:steve.blumer@gmail.com?subject='+encodeURIComponent('New project: '+c.type)+'&body='+encodeURIComponent(c.body);
+    form.appendChild(panel(c.body));form.classList.add('f-sent');window.location.href=url}}
+d.querySelectorAll('form#f').forEach(enhance);
+const send=d.querySelector('a#send[href^="mailto:"]');
+if(send&&!send.dataset.mailtoReady){send.dataset.mailtoReady='1';send.addEventListener('click',e=>{
+  const href=send.getAttribute('href');if(!href||!/^mailto:/i.test(href))return;e.preventDefault();
+  const mount=send.parentNode,body=mailBody(href);if(!mount.querySelector('.f-confirm'))mount.appendChild(panel(body));send.style.display='none';window.location.href=href})}
+})();

@@ -1,5 +1,7 @@
 # New pages and injected animation sections for Steve's site. Executed from build.py.
-import json, urllib.parse
+import json, urllib.parse, sys
+if 'page' not in globals():
+    sys.exit(0)
 
 def rebuild_block(color, blue, title, sub):
     return f"""<section style="padding:0"><div class="wrap"><div class="rebuild" data-color="img/{color}.jpg" data-blue="img/bp-{blue}.jpg">
@@ -93,13 +95,13 @@ page('services.html', 'Services | Blumer Homes Calgary', 'Custom homes, infill a
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Services</div><div class="eyebrow">What Steve builds</div><h1>Six ways to <em>get built.</em></h1><p>Same trades, same supervisors, same builder's cost. Pick the kind of project and see how it works.</p></div></section>
 <section style="padding-top:10px"><div class="wrap"><div class="sgrid">{cards}</div></div></section>
 {rebuild_block('traditional', 'traditional', 'Every project goes up <em>the same way.</em>', 'Plan, foundation, frame, roof, finish. Steve manages each stage.')}
-<section><div class="wrap two"><div class="reveal"><div class="eyebrow">Service area</div><h2 style="margin:10px 0 14px">Calgary first. <em>Alberta for the right project.</em></h2><p style="color:var(--mute)">Inner-city Calgary is home base. Larger projects anywhere in Alberta, including Fort McMurray.</p><a class="btn btn-dark" style="margin-top:18px" href="areas.html">See areas</a></div>{MAP('Calgary, Alberta', 9)}</div></section>{CTA}""")
+<section><div class="wrap two"><div class="reveal"><div class="eyebrow">Service area</div><h2 style="margin:10px 0 14px">Calgary first. <em>Alberta for the right project.</em></h2><p style="color:var(--mute)">Inner-city Calgary is home base. Larger projects elsewhere in Alberta, like Fort McMurray.</p><a class="btn btn-dark" style="margin-top:18px" href="areas.html">See areas</a></div>{MAP('Calgary, Alberta', 9)}</div></section>{CTA}""")
 
 for k, v in SERV.items():
     inc = ''.join(f'<li>{x}</li>' for x in v['inc'])
     tl = ''.join(f'<div class="it"><h3>{a}</h3><p>{b}</p></div>' for a, b in v['steps'])
     fq = ''.join(f'<details class="reveal"><summary>{q}</summary><p>{a}</p></details>' for q, a in v['faq'])
-    ld = svc_ld(v, k) + '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in v['faq']]}) + '</script>'
+    ld = svc_ld(v, k) + '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in v['faq']]}) + '</script>' + crumb_ld([('Home', 'index.html'), ('Services', 'services.html'), (v['n'], f'service-{k}.html')])
     others = ''.join(f'<a class="chip" href="service-{o}.html">{ov["n"]}</a>' for o, ov in SERV.items() if o != k)
     place = 'Fort McMurray, Alberta' if k == 'fort-mcmurray-rebuilds' else 'Calgary, Alberta'
     page(f'service-{k}.html', f'{v["n"]} in Calgary | Blumer Homes', v['intro'][:155], f"""{ld}
