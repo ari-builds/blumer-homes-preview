@@ -83,7 +83,7 @@ SERV = {
    faq=[('Can you rebuild exactly what I had?', 'Yes, a replica is possible if you have the plans.'), ('Are you approved?', 'Blumer Homes is on the RMWB Approved Builders List.'), ('Warranty?', 'National Home Warranty program.')]),
 }
 
-MAP = lambda q, z=10: f'<div class="map-emb reveal"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {q}" src="https://www.google.com/maps?q={urllib.parse.quote_plus(q)}&z={z}&output=embed"></iframe></div>'
+MAP = lambda q, z=10: f'<div class="map-emb"><a class="map-fb" href="https://www.google.com/maps?q={urllib.parse.quote_plus(q)}" target="_blank" rel="noopener">Open {q} in Google Maps</a><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {q}" src="https://www.google.com/maps?q={urllib.parse.quote_plus(q)}&z={z}&output=embed"></iframe></div><p class="map-cap"><a href="https://www.google.com/maps?q={urllib.parse.quote_plus(q)}" target="_blank" rel="noopener">Open in Google Maps →</a></p>'
 
 def svc_ld(v, slug):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Service", "name": v['n'], "serviceType": v['n'], "description": v['intro'],

@@ -57,3 +57,15 @@ if(send&&!send.dataset.mailtoReady){send.dataset.mailtoReady='1';send.addEventLi
   const href=send.getAttribute('href');if(!href||!/^mailto:/i.test(href))return;e.preventDefault();
   const mount=send.parentNode,body=mailBody(href);if(!mount.querySelector('.f-confirm'))mount.appendChild(panel(body));send.style.display='none';window.location.href=href})}
 })();
+
+/* Mobile polish: swipe the reviews carousel, hide floating buttons while a form or call button is on screen */
+(()=>{const d=document;
+d.querySelectorAll('.car').forEach(car=>{let x0=null,y0=0;const dots=car.parentElement.querySelector('.dots')||d.querySelector('.dots');
+ const go=dir=>{if(!dots)return;const b=[...dots.children],i=b.findIndex(e=>e.classList.contains('on'));const n=(i+dir+b.length)%b.length;b[n]&&b[n].click()};
+ car.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ car.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);x0=null});
+ if(dots)dots.setAttribute('aria-label','Reviews');});
+if(!('IntersectionObserver' in window))return;const seen=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));d.body.classList.toggle('hide-floats',seen.size>0)},{threshold:.15});
+d.querySelectorAll('form, main .btn[href^="tel:"], section .btn[href^="tel:"]').forEach(el=>{if(!el.closest('header,footer'))io.observe(el)});
+})();

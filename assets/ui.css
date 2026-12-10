@@ -67,3 +67,70 @@
 .f-confirm .btn{justify-content:center;width:100%;min-height:52px;font-size:1.05rem;text-align:center}
 .f-confirm .f-copy{background:#fff;color:var(--ink);border:1.5px solid var(--line);cursor:pointer}
 .f-confirm .f-copy.is-copied{background:#e9f5ec;border-color:#7aa572;color:#2f6b3a}
+
+/* ===== Mobile polish pass (Dec 9) ===== */
+header nav{flex-wrap:nowrap}
+.navcall{white-space:nowrap}
+.burger{flex-shrink:0}.burger i{width:24px}
+@media(max-width:520px){header .navcall{display:none!important}}
+/* buttons: tel-link tap rule must not strip button padding */
+.btn[href^="tel:"],.btn[href^="mailto:"]{padding:.95em 1.6em;justify-content:center}
+.btn{justify-content:center;text-align:center}
+@media(max-width:600px){
+  .dark .btn,.cta .btn,section .btn-cu,section .btn-dark{min-height:52px}
+  [style*="display:grid"]>.btn{width:100%}
+}
+/* steps list: inactive steps still readable */
+.steps li{opacity:.6}.steps li.on{opacity:1}
+/* area chips: real links, even grid on phones */
+.areas a{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.7em 1.15em;font-size:.95rem;color:var(--ink);text-decoration:none;min-height:44px;transition:border-color .2s,transform .2s}
+.areas a::after{content:"→";color:var(--cu)}
+.areas a:hover{border-color:var(--cu);transform:translateY(-2px)}
+@media(max-width:600px){.areas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.areas a{border-radius:14px;padding:.8em 1em}.areas a.wide{grid-column:1/-1}}
+/* testimonial carousel: height fits the longest quote, swipeable, bigger dots */
+.car{display:grid;min-height:0;touch-action:pan-y}
+.car .q{position:relative;inset:auto;grid-area:1/1;visibility:hidden}
+.car .q.on{visibility:visible}
+.dots{gap:4px}.dots b{width:28px;height:28px;background:transparent;display:grid;place-items:center;position:relative}
+.dots b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots b.on{background:transparent}.dots b.on::before{background:var(--cu);width:22px;border-radius:6px}
+/* trust badges: same width */
+@media(max-width:600px){.badges>*,.trust>*{width:100%}}
+/* floating buttons never cover content at the bottom */
+@media(max-width:760px){body{padding-bottom:96px}.cw{bottom:88px}.hide-floats .mcall,.hide-floats .cw{opacity:0;pointer-events:none;transition:opacity .25s}.mcall,.cw{transition:opacity .25s}}
+/* map: never a blank box, even if Google's embed is blocked */
+.map-emb{position:relative;background:linear-gradient(135deg,#efe7da,#e4d9c7)}
+.map-emb iframe{position:relative;z-index:1;background:transparent}
+.map-fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);font-weight:600;text-decoration:underline;z-index:0}
+.map-cap{margin-top:10px;font-size:14px}.map-cap a{color:var(--cu);font-weight:600}
+@media(max-width:600px){.map-emb iframe{height:260px}}
+/* ===== Mobile rhythm + tidy grids (from NVIDIA full-site review) ===== */
+@media(max-width:760px){
+  section{padding:60px 0}
+  .phero{padding:36px 0 22px}
+  body{padding-bottom:0}footer{padding-bottom:110px}
+}
+@media(max-width:600px){
+  /* side-by-side button pairs: equal widths */
+  [style*="display:flex"]>.btn{flex:1 1 140px;min-width:0}
+  [style*="display:grid"]>.btn,.seg+.btn,form .btn{width:100%}
+  /* scroll-to-build stage labels: one even row */
+  .rb-stages{display:grid!important;grid-template-columns:repeat(5,1fr);gap:4px}.rb-stages span{text-align:center;padding-left:0;padding-right:0;font-size:12.5px}
+  /* configurator segments and tabs: even grids */
+  .seg{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr}.seg button{min-width:0}
+  .tabs{display:grid!important;grid-template-columns:1fr;gap:8px}.tabs .chip{width:100%;text-align:left}
+  .chips{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}.chips .chip{padding-left:.4em;padding-right:.4em;text-align:center}
+  /* footer links: tidy 3-column grid */
+  footer span[style*="inline-flex"]{display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px 12px}
+}
+/* secondary button on dark cards: visible edge */
+.btn[style*="#26231f"]{border:1px solid rgba(255,255,255,.28)}
+/* FAQ: + icon centred on wrapped questions */
+.faq summary,.faq button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* headings: avoid one-word orphans */
+h1,h2,h3{text-wrap:balance}
+.car{overflow:hidden}
+@media(max-width:600px){.chips{grid-template-columns:repeat(2,1fr)}.chips .chip{white-space:normal;min-width:0;line-height:1.25;display:flex;align-items:center;justify-content:center;min-height:44px}.chips a.chip{border-radius:14px}}
+@media(max-width:600px){footer span[style*="inline-flex"]{grid-template-columns:repeat(2,1fr)}footer span[style*="inline-flex"] a{white-space:nowrap}footer{padding-bottom:96px}}
+.rb-stages span:not(.on){color:var(--ink);opacity:.7}
+.crumb{color:#6f675c}

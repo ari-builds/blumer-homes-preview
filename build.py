@@ -21,7 +21,7 @@ def crumb_ld(items):
                             for i, (n, h) in enumerate(items)]}) + '</script>'
 
 def MAP(q, z=10):
-    return f'<div class="map-emb reveal"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {q}" src="https://www.google.com/maps?q={urllib.parse.quote_plus(q)}&z={z}&output=embed"></iframe></div>'
+    return f'<div class="map-emb"><a class="map-fb" href="https://www.google.com/maps?q={urllib.parse.quote_plus(q)}" target="_blank" rel="noopener">Open {q} in Google Maps</a><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {q}" src="https://www.google.com/maps?q={urllib.parse.quote_plus(q)}&z={z}&output=embed"></iframe></div><p class="map-cap"><a href="https://www.google.com/maps?q={urllib.parse.quote_plus(q)}" target="_blank" rel="noopener">Open in Google Maps →</a></p>'
 
 EXTRA = r"""
 .phero{padding:70px 0 34px}.phero h1{font-size:clamp(2.4rem,5vw,3.9rem);max-width:17ch}.phero p{color:var(--mute);font-size:1.15rem;max-width:56ch;margin-top:16px}
@@ -118,7 +118,7 @@ CTA = f"""<section style="padding-top:0"><div class="wrap"><div class="contact r
 </div></div></section>"""
 
 # ---------- index ----------
-b = open('/tmp/bl_body.html').read()
+b = open('src/index_body.html').read()
 for a, h in [('#ways', 'how-we-build.html'), ('#contact', 'contact.html')]:
     pass
 marq = '<div class="marq"><div>' + ''.join(f'<span>{p}</span>' for p in ['West Coast Modern', 'Traditional Elegance', 'Contemporary Showstopper', 'Walnut Kitchen', 'Contemporary Infill', 'Transitional 2-Storey', 'Sophisticated and Traditional', 'Beauty on a Budget', 'Dignified Duplex', 'Glenmore Sailing Club'] * 2) + '</div></div>'
