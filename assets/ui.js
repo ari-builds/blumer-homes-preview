@@ -1,7 +1,7 @@
 /* Shared site UI: mobile menu + chat assistant. Needs <body data-site="..."> */
 (function(){
 const d=document,site=d.body.dataset.site,API='https://superagent-bd01ce0e.base44.app/functions/siteChat';
-const CFG={blumer:{name:'Blumer Homes',hi:"Hi, I'm Steve's assistant. Ask about building, costs or timelines.",chips:['Do you build duplexes?','How do the 3 ways to build work?','Do you work outside Calgary?'],cta:['Call 403-923-0015','tel:4039230015']},
+const CFG={blumer:{name:'Blumer Homes',hi:"Hi, I'm Steve's assistant. Ask about building, costs or timelines.",chips:['Do you build duplexes?','How do the 3 ways to build work?','Do you work outside Calgary?'],cta:['Text 403-923-0015','sms:+14039230015']},
 grandascension:{name:'Grand Ascension',hi:"Hi! Ask me how credit restoration works here.",chips:['When do I pay?','How does it work?','Do you serve Boston?'],cta:['Book a free review','contact.html']},
 netclicks:{name:'NetClicks by Ari',hi:"Hi, I'm Ari's assistant. Ask about sites, leads or how we get paid.",chips:['How do result-based ads work?','What is Permit Watch?','Is this a fit for my business?'],cta:['Apply','apply.html']}}[site]||{name:'',hi:'Hi! How can I help?',chips:[],cta:['Contact','contact.html']};
 
@@ -33,12 +33,12 @@ w.querySelector('form').onsubmit=e=>{e.preventDefault();send(inp.value)};w.query
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer:coarse)').matches)return;const s=document.createElement('script');s.src='https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';s.onload=()=>{const l=new Lenis({lerp:.1});const raf=t=>{l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);window.__lenis=l};document.head.appendChild(s)})();
 /* ---- mailto forms: validate, attempt mailto, show inline confirmation ---- */
 (function(){
-const d=document,TEL='tel:+14039230015';
+const d=document,TEL='sms:+14039230015';
 const mailBody=h=>{try{const q=h.indexOf('?');return q<0?'':(new URLSearchParams(h.slice(q+1)).get('body')||'')}catch(e){return''}};
 async function copyText(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
   const ta=d.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;left:-1000px;opacity:0';d.body.appendChild(ta);ta.select();let ok=false;try{ok=d.execCommand('copy')}catch(e){}ta.remove();return ok}
 function panel(text){const p=d.createElement('div');p.className='f-confirm';p.setAttribute('role','status');
-  p.innerHTML='<div class="f-check" aria-hidden="true">✓</div><h3>Your message is ready in your email app.</h3><p>If nothing opened, call Steve or copy your details and send them from any email or text.</p><a class="btn btn-cu" href="'+TEL+'">Call Steve: 403-923-0015</a><button type="button" class="btn f-copy">Copy my details</button>';
+  p.innerHTML='<div class="f-check" aria-hidden="true">✓</div><h3>Your message is ready in your email app.</h3><p>If nothing opened, text Steve or copy your details and send them from any email or text.</p><a class="btn btn-cu" href="'+TEL+'">Text Steve: 403-923-0015</a><button type="button" class="btn f-copy">Copy my details</button>';
   const c=p.querySelector('.f-copy');c.addEventListener('click',async()=>{const ok=await copyText(text);const old=c.textContent;c.textContent=ok?'Copied':'Copy failed';c.classList.toggle('is-copied',ok);c.disabled=true;setTimeout(()=>{c.textContent=old;c.classList.remove('is-copied');c.disabled=false},1900)});
   return p}
 function compose(form){const get=n=>{const el=form.elements[n];return el?String(el.value||'').trim():''};const lines=[];
@@ -67,5 +67,5 @@ d.querySelectorAll('.car').forEach(car=>{let x0=null,y0=0;const dots=car.parentE
  if(dots)dots.setAttribute('aria-label','Reviews');});
 if(!('IntersectionObserver' in window))return;const seen=new Set();
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));d.body.classList.toggle('hide-floats',seen.size>0)},{threshold:.15});
-d.querySelectorAll('form, main .btn[href^="tel:"], section .btn[href^="tel:"]').forEach(el=>{if(!el.closest('header,footer'))io.observe(el)});
+d.querySelectorAll('form, main .btn[href^="sms:"], section .btn[href^="sms:"]').forEach(el=>{if(!el.closest('header,footer'))io.observe(el)});
 })();

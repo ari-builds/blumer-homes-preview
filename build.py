@@ -3,7 +3,7 @@
 import re, json, glob, urllib.parse
 SITE = 'https://ari-builds.github.io/blumer-homes-preview/'
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
-TEL = 'tel:+14039230015'
+TEL = 'sms:+14039230015'
 NAV = [('index.html', 'Home'), ('services.html', 'Services'), ('work.html', 'Our work'), ('plan-your-build.html', 'Plan your build'), ('how-we-build.html', 'How we build'),
        ('areas.html', 'Areas'), ('about.html', 'About'), ('contact.html', 'Contact')]
 
@@ -109,12 +109,12 @@ def page(fn, title, desc, body, js=''):
 <footer><div class="wrap">Blumer Homes, Calgary, Alberta · <a href="{TEL}">403-923-0015</a> · <a href="mailto:steve.blumer@gmail.com">steve.blumer@gmail.com</a><br>
 <span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</span><br>
 Member of the RMWB Approved Builders List and the National Home Warranty program.</div></footer>
-<a class="btn btn-dark mcall" href="{TEL}">Call Steve</a><div class="lb" id="lb"><img alt=""></div>
+<a class="btn btn-dark mcall" href="{TEL}">Text Steve</a><div class="lb" id="lb"><img alt=""></div>
 <script src="assets/magic.js"></script><script>{JS}{js}</script><script src="assets/ui.js" defer></script></body></html>""")
 
 CTA = f"""<section style="padding-top:0"><div class="wrap"><div class="contact reveal">
 <div><div class="eyebrow" style="color:#e2a571">Start here</div><h2 style="margin-top:12px">Tell Steve about <em>your project.</em></h2><p>Lot address, rough size, and when you want to start. He'll call you back himself.</p></div>
-<div style="display:grid;gap:12px;align-content:center"><a class="btn btn-cu" href="{TEL}">Call 403-923-0015</a><a class="btn" style="background:#26231f;color:var(--paper)" href="contact.html">Send your lot or plans</a></div>
+<div style="display:grid;gap:12px;align-content:center"><a class="btn btn-cu" href="{TEL}">Text 403-923-0015</a><a class="btn" style="background:#26231f;color:var(--paper)" href="contact.html">Send your lot or plans</a></div>
 </div></div></section>"""
 
 # ---------- index ----------
@@ -235,7 +235,7 @@ for k, (name, img, sub, intro, facts) in AREAS.items():
     fx_ = ''.join(f'<div class="reveal"><b>{a}</b><span>{b}</span></div>' for a, b in facts)
     page(f'{k}.html', f'{name} home builder | Blumer Homes', sub, GC + crumb_ld([('Home', 'index.html'), ('Areas', 'areas.html'), (name, f'{k}.html')]) + f"""
 <section class="phero"><div class="wrap two" style="align-items:end"><div><div class="crumb"><a href="index.html">Home</a> / <a href="areas.html">Areas</a> / {name}</div><div class="eyebrow">{name}</div><h1>{sub.split('.')[0]}.</h1><p>{intro}</p>
-<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn btn-dark" href="{TEL}">Call Steve</a><a class="btn btn-line" href="work.html">See the work</a></div></div>
+<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn btn-dark" href="{TEL}">Text Steve</a><a class="btn btn-line" href="work.html">See the work</a></div></div>
 <img class="clip" src="img/{img}.jpg" alt="{name}" style="border-radius:22px;aspect-ratio:4/3;object-fit:cover"></div></section>
 <section class="build"><div class="wrap"><div class="facts">{fx_}</div></div></section>
 <section><div class="wrap two"><div class="reveal"><div class="eyebrow">How it works here</div><h2 style="margin:10px 0 14px">Three ways to build, <em>same as Calgary.</em></h2><p style="color:var(--mute)">Project management at builder's cost, bank draws, or builder financing. <a href="how-we-build.html">See how each one works.</a></p></div>{amap}</div></section>
@@ -260,10 +260,10 @@ page('about.html', 'About Steve Blumer | Blumer Homes', 'Steve Blumer has 34 yea
 {CTA}""")
 
 # ---------- contact ----------
-page('contact.html', 'Contact Steve Blumer | Blumer Homes', 'Call Steve Blumer at 403-923-0015 or send your lot and plans.', GC + f"""
+page('contact.html', 'Contact Steve Blumer | Blumer Homes', 'Text Steve Blumer at 403-923-0015 or send your lot and plans.', GC + f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Contact</div><div class="eyebrow">Start here</div><h1>Tell Steve about <em>your project.</em></h1><p>He'll call you back himself. No sales team.</p></div></section>
 <section style="padding-top:10px"><div class="wrap two" style="align-items:start">
-<div class="ways3 reveal"><a href="{TEL}">Call Steve<small>403-923-0015</small><span>→</span></a><a href="mailto:steve.blumer@gmail.com">Email<small>steve.blumer@gmail.com</small><span>→</span></a><a href="how-we-build.html">Not sure how it works?<small>See the three ways to build</small><span>→</span></a></div>
+<div class="ways3 reveal"><a href="{TEL}">Text Steve<small>403-923-0015</small><span>→</span></a><a href="mailto:steve.blumer@gmail.com">Email<small>steve.blumer@gmail.com</small><span>→</span></a><a href="how-we-build.html">Not sure how it works?<small>See the three ways to build</small><span>→</span></a></div>
 <form id="f" class="reveal" style="background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px">
 <input name="name" placeholder="Your name" required style="background:var(--paper);color:var(--ink);border-color:var(--line)"><input name="phone" placeholder="Phone" required style="background:var(--paper);color:var(--ink);border-color:var(--line)">
 <select name="type" style="background:var(--paper);color:var(--ink);border-color:var(--line)"><option>New custom home</option><option>Infill or duplex</option><option>Townhomes or multi-unit</option><option>Large renovation</option><option>Commercial</option><option>Fort McMurray rebuild</option></select>

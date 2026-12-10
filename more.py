@@ -106,11 +106,11 @@ for k, v in SERV.items():
     place = 'Fort McMurray, Alberta' if k == 'fort-mcmurray-rebuilds' else 'Calgary, Alberta'
     page(f'service-{k}.html', f'{v["n"]} in Calgary | Blumer Homes', v['intro'][:155], f"""{ld}
 <section class="phero"><div class="wrap two" style="align-items:end"><div><div class="crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / {v['n']}</div><div class="eyebrow">{v['n']}</div><h1>{v['short']}</h1><p>{v['intro']}</p>
-<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn btn-dark" href="{TEL}">Call Steve</a><a class="btn btn-line" href="plan-your-build.html">Plan your build</a></div></div>
+<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn btn-dark" href="{TEL}">Text Steve</a><a class="btn btn-line" href="plan-your-build.html">Plan your build</a></div></div>
 <img class="clip" src="img/{v['img']}.jpg" alt="{v['n']}" style="border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%"></div></section>
 <section class="build"><div class="wrap two"><div class="reveal"><div class="eyebrow">What's included</div><h2 style="margin:10px 0 14px">Everything but <em>the cheque.</em></h2><ul style="list-style:none;display:grid;gap:10px">{''.join(f'<li style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px">{x}</li>' for x in v['inc'])}</ul></div>
 <div class="tl"><div class="rail"></div><div class="fill"></div>{tl}</div></div></section>
-<section><div class="wrap two"><div class="reveal"><div class="eyebrow">Where we build</div><h2 style="margin:10px 0 14px">{v['n']} in <em>{place.split(',')[0]}.</em></h2><p style="color:var(--mute)">Blumer Homes, Calgary, Alberta. Call 403-923-0015 or <a href="contact.html">send your lot</a>.</p></div>{MAP(place, 10)}</div></section>
+<section><div class="wrap two"><div class="reveal"><div class="eyebrow">Where we build</div><h2 style="margin:10px 0 14px">{v['n']} in <em>{place.split(',')[0]}.</em></h2><p style="color:var(--mute)">Blumer Homes, Calgary, Alberta. Text 403-923-0015 or <a href="contact.html">send your lot</a>.</p></div>{MAP(place, 10)}</div></section>
 <section style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="head reveal"><h2>Common <em>questions.</em></h2></div>{fq}<div class="chips" style="margin-top:30px">{others}</div></div></section>{CTA}""")
 
 # ---------- plan your build (configurator) ----------
@@ -125,7 +125,7 @@ page('plan-your-build.html', 'Plan your build | Blumer Homes', 'Sketch your home
 <div><div class="stage3"><svg id="hs" viewBox="0 0 640 380"></svg></div>
 <div class="readout"><div><b id="o1">0</b><span>sq ft footprint</span></div><div><b id="o2">0</b><span>sq ft total, rough</span></div><div><b id="o3">0</b><span>floors</span></div></div>
 <p style="font-size:.82rem;color:var(--mute);margin:10px 0 16px">Rough numbers for a sketch. Steve confirms everything on your actual lot.</p>
-<a class="btn btn-dark" id="send" href="mailto:steve.blumer@gmail.com">Send this plan to Steve</a> <a class="btn btn-line" href="{TEL}">Or call 403-923-0015</a></div>
+<a class="btn btn-dark" id="send" href="mailto:steve.blumer@gmail.com">Send this plan to Steve</a> <a class="btn btn-line" href="{TEL}">Or text 403-923-0015</a></div>
 </div></section>
 {CTA}""", """
 const st={w:35,s:2,y:'trad',b:false,g:true,m:1};const hs=document.getElementById('hs');
