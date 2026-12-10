@@ -134,3 +134,11 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:600px){footer span[style*="inline-flex"]{grid-template-columns:repeat(2,1fr)}footer span[style*="inline-flex"] a{white-space:nowrap}footer{padding-bottom:96px}}
 .rb-stages span:not(.on){color:var(--ink);opacity:.7}
 .crumb{color:#6f675c}
+/* configurator segments: readable pills, no clipped or circled labels, no iOS blue text */
+.seg button{-webkit-appearance:none;appearance:none;color:var(--ink);text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.seg button.on{color:#fff}
+@media(max-width:600px){
+  .seg button{min-height:46px;padding:.55em .5em;border-radius:14px;font-size:15px;white-space:normal;display:flex;align-items:center;justify-content:center}
+  .seg[data-k="m"]{grid-auto-flow:row;grid-template-columns:1fr}
+  .seg[data-k="m"] button{border-radius:999px;justify-content:flex-start;padding-left:1.1em}
+}
