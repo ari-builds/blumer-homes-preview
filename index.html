@@ -162,4 +162,4 @@ const lb=document.getElementById('lb');document.querySelectorAll('.gal figure').
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
 const body=`Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nProject: ${d.get('type')}\n\n${d.get('msg')}`;
 location.href='mailto:steve.blumer@gmail.com?subject='+encodeURIComponent('New project: '+d.get('type'))+'&body='+encodeURIComponent(body)};
-</script><script src="assets/ui.js" defer></script></body></html>
+</script><script src="assets/ui.js" defer></script><script src="assets/pref.js" defer></script></body></html>
