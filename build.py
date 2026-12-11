@@ -5,7 +5,7 @@ SITE = 'https://ari-builds.github.io/blumer-homes-preview/'
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 TEL = 'sms:+14039230015'
 NAV = [('index.html', 'Home'), ('services.html', 'Services'), ('work.html', 'Our work'), ('plan-your-build.html', 'Plan your build'), ('how-we-build.html', 'How we build'),
-       ('areas.html', 'Areas'), ('about.html', 'About'), ('contact.html', 'Contact')]
+       ('areas.html', 'Areas'), ('about.html', 'About'), ('coaching.html', 'Coaching'), ('contact.html', 'Contact')]
 
 GC_LD = json.dumps({
     "@context": "https://schema.org", "@type": "GeneralContractor", "name": "Blumer Homes",
@@ -104,17 +104,17 @@ def page(fn, title, desc, body, js=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONTS}
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"><link rel="stylesheet" href="assets/ui.css"></head><body data-site="blumer">
 <div class="preview">Private preview built for Steve Blumer by NetClicks by Ari. Real photos and words from the old blumerhomes.ca.</div>
-<header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links">{nav}</div><a class="navcall" href="{TEL}">403-923-0015</a></nav></div></header>
+<header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links">{nav}</div><a class="navcall" href="{TEL}">Text Steve</a></nav></div></header>
 {body}
-<footer><div class="wrap">Blumer Homes, Calgary, Alberta · <a href="{TEL}">403-923-0015</a> · <a href="mailto:steve.blumer@gmail.com">steve.blumer@gmail.com</a><br>
+<footer><div class="wrap">Blumer Homes, Calgary, Alberta · <a href="{TEL}">Text Steve</a> · <a href="mailto:steve.blumer@gmail.com">steve.blumer@gmail.com</a><br>
 <span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</span><br>
 Member of the RMWB Approved Builders List and the National Home Warranty program.</div></footer>
 <a class="btn btn-dark mcall" href="{TEL}">Text Steve</a><div class="lb" id="lb"><img alt=""></div>
 <script src="assets/magic.js"></script><script>{JS}{js}</script><script src="assets/ui.js" defer></script></body></html>""")
 
 CTA = f"""<section style="padding-top:0"><div class="wrap"><div class="contact reveal">
-<div><div class="eyebrow" style="color:#e2a571">Start here</div><h2 style="margin-top:12px">Tell Steve about <em>your project.</em></h2><p>Lot address, rough size, and when you want to start. He'll call you back himself.</p></div>
-<div style="display:grid;gap:12px;align-content:center"><a class="btn btn-cu" href="{TEL}">Text 403-923-0015</a><a class="btn" style="background:#26231f;color:var(--paper)" href="contact.html">Send your lot or plans</a></div>
+<div><div class="eyebrow" style="color:#e2a571">Start here</div><h2 style="margin-top:12px">Tell Steve about <em>your project.</em></h2><p>Lot address, rough size, and when you want to start. He'll text you back himself.</p></div>
+<div style="display:grid;gap:12px;align-content:center"><a class="btn btn-cu" href="{TEL}">Text Steve</a><a class="btn" style="background:#26231f;color:var(--paper)" href="contact.html">Send your lot or plans</a></div>
 </div></div></section>"""
 
 # ---------- index ----------
@@ -124,8 +124,14 @@ for a, h in [('#ways', 'how-we-build.html'), ('#contact', 'contact.html')]:
 marq = '<div class="marq"><div>' + ''.join(f'<span>{p}</span>' for p in ['West Coast Modern', 'Traditional Elegance', 'Contemporary Showstopper', 'Walnut Kitchen', 'Contemporary Infill', 'Transitional 2-Storey', 'Sophisticated and Traditional', 'Beauty on a Budget', 'Dignified Duplex', 'Glenmore Sailing Club'] * 2) + '</div></div>'
 b = b.replace('<section id="ways">', marq + '<section id="ways">', 1)
 b = b.replace('<div class="head reveal"><div class="eyebrow">Recent work</div>', '<div class="head reveal"><div class="eyebrow">Recent work · <a href="work.html">see all</a></div>')
+# Add Permit Watch mention after the commercial section
+pw_section = '''
+<section style="padding-top:0"><div class="wrap">
+<div class="head reveal"><div class="eyebrow">Permit Watch</div><h2>We track new Calgary permits <em>so you don't have to.</em></h2><p style="color:var(--mute)">Every Saturday, Steve gets a curated list of new development, townhome, multi-family and large renovation permits in Calgary and Airdrie. No addresses shared here—just the signal that a project is starting. <a href="contact.html">Ask Steve about it.</a></p>
+</div></section>'''
+b = b.replace('<section id="faq"', pw_section + '<section id="faq"')
 page('index.html', "Blumer Homes | Custom homes and infill in Calgary, built at builder's cost",
-     "Steve Blumer has planned, designed and built custom homes in Calgary for 34 years. You pay builder's cost. He manages everything.", GC + b, open('/tmp/bl.js').read())
+     "Steve Blumer has planned, designed and built custom homes in Calgary for 34 years. You pay builder's cost. He manages everything.", GC + b, """document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:steve.blumer@gmail.com?subject='+encodeURIComponent('New project: '+d.get('type'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nProject: ${d.get('type')}\\nLot: ${d.get('lot')||'not provided'}\\n\\n${d.get('msg')}`)};""")
 
 # ---------- work ----------
 P = [('hero', 'Contemporary Infill', 'homes'), ('modern-3storey', 'West Coast Modern', 'homes'), ('walnut-kitchen', 'Walnut Kitchen', 'kitchens'),
@@ -188,7 +194,11 @@ page('how-we-build.html', "How we build | Blumer Homes", "Three ways to build wi
 </div></section>
 <section class="build"><div class="wrap"><div class="head reveal"><div class="eyebrow">What Steve handles</div><h2>Everything but <em>the cheque.</em></h2></div>
 <div class="facts"><div class="reveal"><b>Permits and the city</b><span>Drawings, approvals and inspections.</span></div><div class="reveal"><b>Demolition</b><span>If there's an old house on the lot, it's handled.</span></div>
-<div class="reveal"><b>Design and plans</b><span>Steve on layout, Rosanne on exteriors, kitchens and baths.</span></div><div class="reveal"><b>Construction</b><span>His trades and site supervisors, start to finish.</span></div></div></div></section>
+<div class="reveal"><b>Design and plans</b><span>Steve on layout, Rosanne on exteriors, kitchens and baths.</span></div>
+<div class="reveal"><b>Construction</b><span>His trades and site supervisors, start to finish.</span></div></div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="head reveal"><div class="eyebrow">Project management fee</div><h2>10–15% on smaller jobs. <em>As low as 5% on large.</em></h2><p style="color:var(--mute);max-width:70ch">Steve charges a project management percentage of the construction cost. On a custom home or infill, it's typically 10–15%. On larger residential work—townhome complexes, multi-unit builds—it drops to 5–8% because the fixed overhead is spread over more units. On the 10,000 sq ft church and the 8-unit project awaiting permits, the fee is at the lower end. He quotes the exact percentage before anything starts, so there are no surprises.</p></div></section>
+
 {CTA}""", """const M=[{t:"You pay builder's cost.",d:"You buy the land and pay the construction invoices yourself. We do everything else: permits, demolition, design, plans and construction.",paths:['p1','p2'],mid:['—','not used'],you:'own the lot'},
 {t:'Your bank pays as you go.',d:'Your bank pays out mortgage draws at each stage of construction. You use them to pay invoices at builder\\'s cost, and we look after the rest.',paths:['p3','p4','p2'],mid:['Your bank','mortgage draws'],you:'own the lot'},
 {t:'We carry the build.',d:"Our builder partner buys the lot and finances construction. It costs the most because it needs financing and credit, but you don't have to carry the build.",paths:['p2','p1'],mid:['Builder partner','buys lot, finances'],you:'buys the finished home'}];
@@ -259,9 +269,71 @@ page('about.html', 'About Steve Blumer | Blumer Homes', 'Steve Blumer has 34 yea
 <section style="padding-top:0"><div class="wrap"><div class="badges reveal"><div class="badge"><i>✓</i><div><b>RMWB Approved Builders List</b><br><small>Government of Alberta</small></div></div><div class="badge"><i>✓</i><div><b>National Home Warranty</b><br><small>Program member</small></div></div><div class="badge"><i>34</i><div><b>Years in construction</b><br><small>Calgary and Alberta</small></div></div></div></div></section>
 {CTA}""")
 
+# ---------- coaching ----------
+page('coaching.html', 'Coaching with Steve Blumer | Blumer Homes', 'Steve Blumer offers construction coaching for owners building their own project. 34 years of experience, ready-to-go floor plans, and hands-on guidance.', GC + crumb_ld([('Home', 'index.html'), ('Coaching', 'coaching.html')]) + f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Coaching</div><div class="eyebrow">Build it yourself, with Steve</div><h1>Contract your own build. <em>Steve in your corner.</em></h1>
+<p>Want to act as your own general contractor? Steve works with you for a relatively small fee. He'll teach you the construction business from 34 years on the job, and he has ready-to-go floor plans you can buy—some of the best layouts he's ever drawn. His background in family and marriage counselling means he's good at listening first and coaching clearly.</p>
+<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn btn-dark" href="{TEL}">Text Steve</a><a class="btn btn-line" href="plan-your-build.html">Plan your build</a></div></div></section>
+
+<section class="build"><div class="wrap"><div class="head reveal"><div class="eyebrow">What's included</div><h2 style="margin:10px 0 14px">Everything you need to run the job.</h2></div>
+<div class="facts">
+<div class="reveal"><b>Planning &amp; permits</b><span>Help with drawings, approvals and the city process.</span></div>
+<div class="reveal"><b>Trade scheduling</b><span>Who to call, when to call them, and what to expect.</span></div>
+<div class="reveal"><b>Site inspections</b><span>Steve checks the work at key stages so you catch issues early.</span></div>
+<div class="reveal"><b>Floor plans to buy</b><span>Proven layouts from 34 years of builds—ready for your lot.</span></div>
+<div class="reveal"><b>Construction coaching</b><span>Lessons in the business: budgets, contracts, sequencing, problem-solving.</span></div>
+<div class="reveal"><b>Ongoing support</b><span>Text or call when something comes up. Steve's been through it all.</span></div>
+</div></div></section>
+
+<section><div class="wrap two"><div class="reveal"><div class="eyebrow">Who this is for</div><h2 style="margin:10px 0 14px">Owners who want <em>control without the chaos.</em></h2><p style="color:var(--mute)">You've pulled your own permit, or you're about to. You want to save the markup but you don't want to learn everything the hard way. Steve's coaching bridges that gap.</p></div>
+<div class="reveal"><img src="img/house-2.jpg" alt="Coaching consultation" style="border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%"></div></div></section>
+
+<section style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="head reveal"><h2>Common <em>questions.</em></h2></div>
+<details class="reveal"><summary>I already pulled my own permit. Can Steve still help?</summary><p>Yes. This is made for people contracting their own job.</p></details>
+<details class="reveal"><summary>Can I just buy a floor plan?</summary><p>Yes. Steve has many ready-to-go plans, some of the best layouts he's drawn in 34 years.</p></details>
+<details class="reveal"><summary>What does it cost?</summary><p>A relatively small fee. Steve quotes it once he knows the project scope and how much help you want.</p></details>
+<details class="reveal"><summary>Does Steve show up on site?</summary><p>Yes, at key milestones—foundation, framing, pre-drywall, final. You get a report after each visit.</p></details>
+</div></section>{CTA}""")
+
+# ---------- townhomes & multi-family for landowners/investors ----------
+page('townhomes-multi-family.html', 'Townhomes & Multi-Family for Landowners & Investors | Blumer Homes', 'Steve Blumer manages townhome and multi-unit projects for developers and landowners. 8-unit project awaiting permits, 10,000 sq ft church underway.', GC + crumb_ld([('Home', 'index.html'), ('Services', 'services.html'), ('Townhomes & Multi-Family', 'townhomes-multi-family.html')]) + f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / Townhomes & Multi-Family</div><div class="eyebrow">Townhomes & Multi-Family</div><h1>Larger residential builds <em>for landowners and investors.</em></h1>
+<p>Steve manages townhome and multi-unit projects from permits through completion. An 8-unit project is waiting on permits now. A 10,000 sq ft church is underway. If you have land zoned for multi-family—or want to rezone—Steve runs the build at builder's cost with his own supervisors and clear reporting to owners.</p>
+<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn btn-dark" href="{TEL}">Text Steve</a><a class="btn btn-line" href="contact.html">Send your site or plans</a></div></div></section>
+
+<section class="build"><div class="wrap"><div class="head reveal"><div class="eyebrow">What Steve brings</div><h2 style="margin:10px 0 14px">Project management <em>at builder's cost.</em></h2></div>
+<div class="facts">
+<div class="reveal"><b>Permits &amp; approvals</b><span>Drawings, city process, rezoning support.</span></div>
+<div class="reveal"><b>Site supervision</b><span>His own contract supervisors, daily coordination.</span></div>
+<div class="reveal"><b>Trade scheduling</b><span>Sequencing so units finish together, not months apart.</span></div>
+<div class="reveal"><b>Clear reporting</b><span>Weekly updates to owners and investors, with photos and budget tracking.</span></div>
+<div class="reveal"><b>Cost transparency</b><span>You pay what trades charge. Steve's fee is a percentage of construction cost.</span></div>
+<div class="reveal"><b>Warranty</b><span>National Home Warranty program member on every unit.</span></div>
+</div></div></section>
+
+<section><div class="wrap two"><div class="reveal"><div class="eyebrow">How the fee works</div><h2 style="margin:10px 0 14px">PM fee: 10–15% on smaller, <em>as low as 5% on large.</em></h2><p style="color:var(--mute)">Steve charges a project management percentage of the construction cost. Smaller projects (duplexes, triplexes) run 10–15%. Larger townhome complexes and multi-unit builds drop to 5–8% because the fixed overhead is spread over more units. He quotes the exact number before anything starts.</p></div>
+<div class="reveal"><img src="img/hero.jpg" alt="Townhome development" style="border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%"></div></div></section>
+
+<section class="build"><div class="wrap two"><div class="reveal"><div class="eyebrow">Who this is for</div><h2 style="margin:10px 0 14px">Developers, landowners, <em>investors with zoned land.</em></h2><ul style="list-style:none;display:grid;gap:10px;margin-top:14px">
+<li style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px">You own land zoned for townhomes, rowhouses or multi-family</li>
+<li style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px">You want to rezone a lot for higher density</li>
+<li style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px">You're an investor who wants a builder who reports weekly</li>
+<li style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px">You need a PM who knows Alberta, not just Calgary</li>
+</ul></div>
+<div class="tl"><div class="rail"></div><div class="fill"></div><div class="it"><h3>Scope</h3><p>Units, lot, budget, timeline and zoning check.</p></div><div class="it"><h3>Design &amp; approvals</h3><p>Plans, permits, rezoning if needed.</p></div><div class="it"><h3>Trade schedule</h3><p>Sequencing so units finish together.</p></div><div class="it"><h3>Build &amp; handover</h3><p>Supervised start to finish, warranty registered.</p></div></div></div></section>
+
+<section><div class="wrap two"><div class="reveal"><div class="eyebrow">Where we build</div><h2 style="margin:10px 0 14px">Calgary first. <em>Alberta for the right project.</em></h2><p style="color:var(--mute)">Inner-city Calgary is home base. Larger projects elsewhere in Alberta—Fort McMurray, Strathmore, High River—when the scale makes sense.</p></div>{MAP('Calgary, Alberta', 10)}</div></section>
+
+<section style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="head reveal"><h2>Common <em>questions.</em></h2></div>
+<details class="reveal"><summary>How many units?</summary><p>Duplexes, rowhouses, townhome complexes, and larger multi-unit. Bigger projects are welcome.</p></details>
+<details class="reveal"><summary>Anywhere in Alberta?</summary><p>If the project is big enough, yes. Steve has built in Fort McMurray, Strathmore, High River, Chestermere and Thompson, MB.</p></details>
+<details class="reveal"><summary>What's the PM fee on a 20-unit townhome project?</summary><p>Typically 5–8% of construction cost. Steve gives you a fixed percentage quote before you commit.</p></details>
+<details class="reveal"><summary>Does Steve do the design?</summary><p>Steve plans the layout. Rosanne Fleury (Masters in Design) does exterior elevations and interior details—kitchens, baths, feature walls.</p></details>
+</div></section>{CTA}""")
+
 # ---------- contact ----------
 page('contact.html', 'Contact Steve Blumer | Blumer Homes', 'Text Steve Blumer at 403-923-0015 or send your lot and plans.', GC + f"""
-<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Contact</div><div class="eyebrow">Start here</div><h1>Tell Steve about <em>your project.</em></h1><p>He'll call you back himself. No sales team.</p></div></section>
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Contact</div><div class="eyebrow">Start here</div><h1>Tell Steve about <em>your project.</em></h1><p>He'll text you back himself. No sales team.</p></div></section>
 <section style="padding-top:10px"><div class="wrap two" style="align-items:start">
 <div class="ways3 reveal"><a href="{TEL}">Text Steve<small>403-923-0015</small><span>→</span></a><a href="mailto:steve.blumer@gmail.com">Email<small>steve.blumer@gmail.com</small><span>→</span></a><a href="how-we-build.html">Not sure how it works?<small>See the three ways to build</small><span>→</span></a></div>
 <form id="f" class="reveal" style="background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px">

@@ -49,7 +49,7 @@ SERV = {
  'custom-homes': dict(n='Custom homes', ic='house', img='modern-3storey', short='Designed with you, built on your lot.',
    intro='Steve has planned, designed and built custom homes in Calgary for 34 years, from budget-minded to price-is-no-object. His layouts combine good looks, space efficiency and function.',
    inc=['Floor plan work with Steve, exteriors and interiors with Rosanne Fleury', 'Permits, drawings and city approvals', 'His own trades and site supervisors', 'Three ways to build: you pay builder\'s cost, bank draws, or builder financing'],
-   steps=[('Talk it through', 'Lot, size, taste, timing. Steve calls you back himself.'), ('Design', 'Layouts, elevations, kitchens and baths.'), ('Permits and pricing', 'Drawings, approvals and a clear scope.'), ('Build', 'Trades booked, site supervised, updates as it goes.')],
+   steps=[('Talk it through', 'Lot, size, taste, timing. Steve texts you back himself.'), ('Design', 'Layouts, elevations, kitchens and baths.'), ('Permits and pricing', 'Drawings, approvals and a clear scope.'), ('Build', 'Trades booked, site supervised, updates as it goes.')],
    faq=[('Can I build on a lot I already own?', 'Yes. Most of Steve\'s clients do.'), ('Who designs it?', 'Steve plans the layout. Rosanne Fleury, with a Masters in Design, does exteriors and interior details.'), ('How do I pay?', 'Pick one of the three ways to build. Option 1 is builder\'s cost with no markup.')]),
  'infill-duplexes': dict(n='Infill and duplexes', ic='duplex', img='infill', short='New homes that fit old streets.',
    intro='Calgary\'s inner city is where Blumer Homes does most of its work: older lots, new homes that fit the street, and plans that make a narrow lot feel bigger than it is.',
@@ -57,7 +57,7 @@ SERV = {
    steps=[('Check the lot', 'Size, zoning and what fits.'), ('Design for the street', 'Massing and materials that suit the block.'), ('Permits', 'Development and building permits handled.'), ('Build', 'Demolition if needed, then construction.')],
    faq=[('Do you handle demolition?', 'Yes. If there is an old house on the lot, Steve manages it.'), ('Can it have a basement suite?', 'Yes, a legal developed suite is a common request.'), ('Which neighbourhoods?', 'Calgary inner city, including Hillhurst, and around the city.')]),
  'townhomes-multi-unit': dict(n='Townhomes and multi-unit', ic='row', img='hero', short='The bigger builds Steve wants more of.',
-   intro='Steve manages larger residential projects, and townhome and multi-unit work is exactly what he wants more of. An 8-unit project is waiting on permits now.',
+   intro='Steve manages larger residential projects, and townhome and multi-unit work is exactly what he wants more of. An 8-unit project is waiting on permits now. Landowners and investors: <a href="townhomes-multi-family.html">see the dedicated Townhomes &amp; Multi-Family page</a> for fees and process on bigger builds.',
    inc=['Project management from permits through completion', 'Site supervision by his own contract supervisors', 'Scheduling trades across several units at once', 'Clear reporting to owners and investors'],
    steps=[('Scope', 'Units, lot, budget and timeline.'), ('Design and approvals', 'Plans and permits for multiple units.'), ('Trade schedule', 'Sequencing so units finish together.'), ('Build and handover', 'Supervised start to finish.')],
    faq=[('How many units?', 'Duplexes, rowhouses, and larger. Bigger projects are welcome.'), ('Anywhere in Alberta?', 'If the project is big enough, yes.'), ('Who is this for?', 'Developers, investors and landowners.')]),
@@ -66,7 +66,7 @@ SERV = {
    inc=['Design and drawings for the new layout', 'Permits and inspections', 'Demolition and rebuild of the affected areas', 'One point of contact from start to finish'],
    steps=[('Walk the house', 'What you want and what the structure allows.'), ('Design', 'Plans that fit your home and budget.'), ('Permits', 'Drawings and approvals.'), ('Build', 'Trades and supervision to completion.')],
    faq=[('Garage suites?', 'Yes. Garage suites and additions are common projects.'), ('Do I move out?', 'It depends on scope. Steve tells you before you commit.'), ('Small jobs?', 'This is for larger renovations, not small repairs.')]),
- 'build-it-yourself': dict(n='Build it yourself, with Steve', ic='reno', img='house-2', short='Contract your own build, with Steve in your corner.',
+ 'coaching': dict(n='Build it yourself, with Steve', ic='reno', img='house-2', short='Contract your own build, with Steve in your corner.',
    intro="Want to contract your own home or renovation? Steve works with you for a relatively small fee. He'll also teach you the construction business, and he has ready-to-go floor plans you can buy.",
    inc=['Help planning and running your own home build or renovation', 'Lessons in the construction business from 34 years on the job', 'Ready-to-go floor plans to buy, some of the best layouts Steve has drawn', 'Help with permits, trades, scheduling and inspections as you go'],
    steps=[('Tell Steve the project', 'What you are building and how much you want to run yourself.'), ('Pick your help', 'Coaching on your own build, a plan to buy, or both.'), ('Build it', 'You run the job. Steve helps you plan, check the work and avoid mistakes.'), ('Finish strong', 'Inspections, punch list and handover.')],
@@ -92,9 +92,10 @@ def svc_ld(v, slug):
 
 cards = ''.join(f'<a class="scard reveal" href="service-{k}.html"><svg viewBox="0 0 84 64">{ICON[v["ic"]]}</svg><h3>{v["n"]}</h3><p>{v["short"]}</p><span class="go">Learn more →</span></a>' for k, v in SERV.items())
 page('services.html', 'Services | Blumer Homes Calgary', 'Custom homes, infill and duplexes, townhomes and multi-unit, renovations and additions, commercial builds and Fort McMurray rebuilds by Blumer Homes.', f"""
-<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Services</div><div class="eyebrow">What Steve builds</div><h1>Six ways to <em>get built.</em></h1><p>Same trades, same supervisors, same builder's cost. Pick the kind of project and see how it works.</p></div></section>
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Services</div><div class="eyebrow">What Steve builds</div><h1>Seven ways to <em>get built.</em></h1><p>Same trades, same supervisors, same builder's cost. Pick the kind of project and see how it works.</p></div></section>
 <section style="padding-top:10px"><div class="wrap"><div class="sgrid">{cards}</div></div></section>
 {rebuild_block('traditional', 'traditional', 'Every project goes up <em>the same way.</em>', 'Plan, foundation, frame, roof, finish. Steve manages each stage.')}
+<section style="padding-top:0"><div class="wrap"><div class="head reveal"><div class="eyebrow">Landowners &amp; investors</div><h2>Got land for <em>townhomes or multi-family?</em></h2><p style="color:var(--mute)">Steve manages larger residential projects end to end. <a href="townhomes-multi-family.html">See the Townhomes &amp; Multi-Family page</a> for how the PM fee works on bigger builds.</p></div></div></section>
 <section><div class="wrap two"><div class="reveal"><div class="eyebrow">Service area</div><h2 style="margin:10px 0 14px">Calgary first. <em>Alberta for the right project.</em></h2><p style="color:var(--mute)">Inner-city Calgary is home base. Larger projects elsewhere in Alberta, like Fort McMurray.</p><a class="btn btn-dark" style="margin-top:18px" href="areas.html">See areas</a></div>{MAP('Calgary, Alberta', 9)}</div></section>{CTA}""")
 
 for k, v in SERV.items():
@@ -115,7 +116,7 @@ for k, v in SERV.items():
 
 # ---------- plan your build (configurator) ----------
 page('plan-your-build.html', 'Plan your build | Blumer Homes', 'Sketch your home: lot width, storeys, style, basement suite and garage. Send the plan to Steve.', f"""
-<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Plan your build</div><div class="eyebrow">Plan your build</div><h1>Sketch it. <em>Send it to Steve.</em></h1><p>Pick a lot, a size and a style and watch it draw itself. Steve takes it from there and calls you back.</p></div></section>
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Plan your build</div><div class="eyebrow">Plan your build</div><h1>Sketch it. <em>Send it to Steve.</em></h1><p>Pick a lot, a size and a style and watch it draw itself. Steve takes it from there and texts you back.</p></div></section>
 <section style="padding-top:10px"><div class="wrap cfg">
 <div class="ctl"><div><h6>Lot width</h6><div class="seg" data-k="w"><button data-v="25">25 ft</button><button data-v="35" class="on">35 ft</button><button data-v="50">50 ft</button></div></div>
 <div><h6>Storeys</h6><div class="seg" data-k="s"><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="3">3</button></div></div>
