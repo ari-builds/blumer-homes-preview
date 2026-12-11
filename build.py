@@ -131,7 +131,24 @@ pw_section = '''
 </div></section>'''
 b = b.replace('<section id="faq"', pw_section + '<section id="faq"')
 page('index.html', "Blumer Homes | Custom homes and infill in Calgary, built at builder's cost",
-     "Steve Blumer has planned, designed and built custom homes in Calgary for 34 years. You pay builder's cost. He manages everything.", GC + b, """document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:steve.blumer@gmail.com?subject='+encodeURIComponent('New project: '+d.get('type'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nProject: ${d.get('type')}\\nLot: ${d.get('lot')||'not provided'}\\n\\n${d.get('msg')}`)};""")
+     "Steve Blumer has planned, designed and built custom homes in Calgary for 34 years. You pay builder's cost. He manages everything.", GC + b, """// carousel
+const car=document.querySelector('.car');if(car){const qs=[...car.querySelectorAll('.q')],dots=document.querySelector('.dots');let i=0;
+qs.forEach((_,k)=>{const b=document.createElement('b');b.onclick=()=>go(k);dots.appendChild(b)});
+function go(k){i=k;qs.forEach((q,j)=>q.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}go(0);setInterval(()=>go((i+1)%qs.length),5200)}
+
+// scroll-drawn house
+const paths=[...document.querySelectorAll('#house .ln')],svg=document.getElementById('house'),steps=[...document.querySelectorAll('#steps li')],bar=document.getElementById('bar');
+paths.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.dataset.l=L});
+function draw(){const r=svg.getBoundingClientRect(),vh=innerHeight;let t=(vh-r.top)/(vh+r.height*.4);t=Math.max(0,Math.min(1,t));
+paths.forEach((p,i)=>{const s=i/paths.length,e=(i+1)/paths.length;const k=Math.max(0,Math.min(1,(t-s)/(e-s)));p.style.strokeDashoffset=p.dataset.l*(1-k)});
+steps.forEach((li,i)=>li.classList.toggle('on',t>=i/steps.length));bar.style.width=(t*100)+'%'}
+addEventListener('scroll',draw,{passive:true});draw();
+// lightbox
+const lb=document.getElementById('lb');document.querySelectorAll('.gal figure').forEach(f=>f.onclick=()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
+// form -> email app, no backend
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
+const body=`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nProject: ${d.get('type')}\\nLot: ${d.get('lot')||'not provided'}\\n\\n${d.get('msg')}';
+location.href='mailto:steve.blumer@gmail.com?subject='+encodeURIComponent('New project: '+d.get('type'))+'&body='+encodeURIComponent(body)};""")
 
 # ---------- work ----------
 P = [('hero', 'Contemporary Infill', 'homes'), ('modern-3storey', 'West Coast Modern', 'homes'), ('walnut-kitchen', 'Walnut Kitchen', 'kitchens'),
