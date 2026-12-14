@@ -210,7 +210,11 @@ body.nc-menu-open {
 }
 body.nc-menu-open .gpref,
 body.nc-menu-open .cw,
-body.nc-menu-open .chat-widget {
+body.nc-menu-open .chat-widget,
+body.nc-menu-open .sticky,
+body.nc-menu-open .mcall,
+body.nc-menu-open .pref-source,
+body.nc-menu-open .gcard {
   opacity: 0;
   pointer-events: none;
 }
@@ -237,12 +241,7 @@ body.nc-menu-open .chat-widget {
   }
 }
 
-/* ---- Mobile burger visibility (site controls via media query on header nav) ---- */
-@media (min-width: 900px) {
-  .nc-burger {
-    display: none;
-  }
-}
+/* ---- Burger always visible (like reference site: also works on desktop) ---- */
 /* ---- Blumer Homes brand theming ---- */
 :root {
   --nc-menu-bg: #f6f1e8;
