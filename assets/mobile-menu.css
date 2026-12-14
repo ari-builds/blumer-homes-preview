@@ -1,0 +1,258 @@
+/* NetClicks Mobile Menu Component
+   Slides in from the left as a full-height panel.
+   Theming via CSS custom properties (see :root defaults below). */
+
+/* ---- CSS Custom Properties (override per site) ---- */
+:root {
+  /* Panel colors */
+  --nc-menu-bg: #f7f2ea;           /* cream panel background */
+  --nc-menu-overlay: rgba(50, 45, 40, 0.5);  /* dimmed backdrop */
+  --nc-menu-text: #322d28;         /* primary link text */
+  --nc-menu-text-muted: #4e4740;   /* section labels, notes */
+  --nc-menu-line: #ddd0bd;         /* borders, dividers */
+
+  /* Brand colors (override per site) */
+  --nc-brand-color: #a84b3c;       /* brand primary (e.g. brick red) */
+  --nc-brand-color-deep: #7c3127;  /* brand hover/active */
+
+  /* Typography */
+  --nc-font-display: "Fraunces", Georgia, serif;
+  --nc-font-body: "Outfit", system-ui, sans-serif;
+
+  /* Layout */
+  --nc-menu-width: min(420px, 92vw);
+  --nc-menu-radius: 14px;
+  --nc-shadow: 0 10px 30px rgba(50, 45, 40, 0.07);
+}
+
+/* ---- Burger Button (injected into site header) ---- */
+.nc-burger {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 1px solid var(--nc-menu-line);
+  border-radius: 10px;
+  padding: 0.6rem 0.62rem;
+  cursor: pointer;
+  z-index: 70;
+}
+.nc-burger span {
+  width: 20px;
+  height: 2px;
+  background: var(--nc-menu-text);
+  border-radius: 2px;
+  transition: all 0.22s ease;
+}
+.nc-burger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nc-burger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.nc-burger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---- Menu Panel ---- */
+.nc-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--nc-menu-overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.nc-menu.open {
+  opacity: 1;
+  visibility: visible;
+}
+.nc-menu__inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--nc-menu-width);
+  background: var(--nc-menu-bg);
+  overflow-y: auto;
+  padding: 1.4rem 1.6rem 2rem;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  box-shadow: var(--nc-shadow);
+}
+.nc-menu.open .nc-menu__inner {
+  transform: none;
+}
+
+/* ---- Menu Header (brand + close) ---- */
+.nc-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+.nc-menu__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+.nc-menu__brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex: none;
+  background: linear-gradient(150deg, var(--nc-brand-color), var(--nc-brand-color-deep));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--nc-font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  box-shadow: var(--nc-shadow);
+}
+.nc-menu__brand-name {
+  font-family: var(--nc-font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+.nc-menu__brand-name span {
+  display: block;
+  font-family: var(--nc-font-body);
+  font-weight: 400;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--nc-brand-color);
+  margin-top: 0.18rem;
+}
+.nc-menu__close {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: var(--nc-menu-text);
+  padding: 0.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* ---- Menu Groups ---- */
+.nc-menu__groups {
+  display: grid;
+  gap: 1.6rem;
+}
+.nc-menu__group h4 {
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--nc-brand-color);
+  margin-bottom: 0.7rem;
+  font-weight: 500;
+  font-family: var(--nc-font-body);
+}
+.nc-menu__group a {
+  display: block;
+  padding: 0.42rem 0;
+  font-size: 1.02rem;
+  color: var(--nc-menu-text);
+  text-decoration: none;
+  font-family: var(--nc-font-body);
+  transition: color 0.15s ease;
+}
+.nc-menu__group a:hover {
+  color: var(--nc-brand-color-deep);
+}
+.nc-menu__group a.nc-current {
+  color: var(--nc-brand-color);
+  font-weight: 500;
+}
+
+/* ---- Menu CTA Area ---- */
+.nc-menu__cta {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--nc-menu-line);
+}
+.nc-menu__cta-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  background: var(--nc-brand-color);
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.nc-menu__cta-btn:hover {
+  background: var(--nc-brand-color-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(124, 49, 39, 0.3);
+}
+.nc-menu__note {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--nc-menu-text-muted);
+  text-align: center;
+  font-family: var(--nc-font-body);
+}
+
+/* ---- Body state when menu open ---- */
+body.nc-menu-open {
+  overflow: hidden;
+}
+body.nc-menu-open .gpref,
+body.nc-menu-open .cw,
+body.nc-menu-open .chat-widget {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Focus trap styles (for keyboard nav) ---- */
+.nc-menu__inner:focus {
+  outline: none;
+}
+.nc-menu__group a:focus-visible,
+.nc-menu__close:focus-visible,
+.nc-menu__cta-btn:focus-visible,
+.nc-burger:focus-visible {
+  outline: 3px solid var(--nc-brand-color);
+  outline-offset: 3px;
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .nc-burger span,
+  .nc-menu,
+  .nc-menu__inner,
+  .nc-menu__group a {
+    transition: none !important;
+  }
+}
+
+/* ---- Mobile burger visibility (site controls via media query on header nav) ---- */
+@media (min-width: 900px) {
+  .nc-burger {
+    display: none;
+  }
+}
+/* ---- Blumer Homes brand theming ---- */
+:root {
+  --nc-menu-bg: #f6f1e8;
+  --nc-menu-overlay: rgba(29, 27, 24, 0.55);
+  --nc-menu-text: #1d1b18;
+  --nc-menu-text-muted: #6b645a;
+  --nc-menu-line: #d9cfbf;
+  --nc-brand-color: #b5652b;
+  --nc-brand-color-deep: #8e4c1e;
+  --nc-font-display: "Fraunces", Georgia, serif;
+  --nc-font-body: "Inter", system-ui, sans-serif;
+  --nc-shadow: 0 10px 30px rgba(29, 27, 24, 0.08);
+}

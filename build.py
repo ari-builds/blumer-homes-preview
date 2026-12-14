@@ -99,13 +99,13 @@ function go(k){i=k;qs.forEach((q,j)=>q.classList.toggle('on',j===i));[...dots.ch
 def page(fn, title, desc, body, js=''):
     nav = ''.join(f'<a href="{h}"{" class=on" if h == fn else ""}>{t}</a>' for h, t in NAV if h != 'index.html')
     # Version for cache busting - updated Dec 14
-    V = '?v=dec14b'
+    V = '?v=menustyle1'
     open(fn, 'w').write(f"""<!doctype html>
 <html class="no-js" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.classList.remove('no-js')</script>
 <meta name="robots" content="noindex,nofollow"><title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONTS}
-<link rel="stylesheet" href="assets/site.css{V}"><link rel="stylesheet" href="assets/extra.css{V}"><link rel="stylesheet" href="assets/magic.css{V}"><link rel="stylesheet" href="assets/ui.css{V}"><script src="assets/pref.js{V}" data-domain="ari-builds.github.io/blumer-homes-preview" defer></script></head><body data-site="blumer">
+<link rel="stylesheet" href="assets/site.css{V}"><link rel="stylesheet" href="assets/extra.css{V}"><link rel="stylesheet" href="assets/magic.css{V}"><link rel="stylesheet" href="assets/ui.css{V}"><link rel="stylesheet" href="assets/mobile-menu.css{V}"><script src="assets/pref.js{V}" data-domain="ari-builds.github.io/blumer-homes-preview" defer></script></head><body data-site="blumer">
 <div class="preview">Private preview built for Steve Blumer by NetClicks by Ari. Real photos and words from the old blumerhomes.ca.</div>
 <header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links">{nav}</div><a class="navcall" href="{TEL}">Text Steve</a></nav></div></header>
 {body}
@@ -113,7 +113,7 @@ def page(fn, title, desc, body, js=''):
 <span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</span><br>
 Member of the RMWB Approved Builders List and the National Home Warranty program.</div></footer>
 <a class="btn btn-dark mcall" href="{TEL}">Text Steve</a><div class="lb" id="lb"><img alt=""></div>
-<script src="assets/magic.js{V}"></script><script>{JS}{js}</script><script src="assets/ui.js{V}" defer></script></body></html>""")
+<script src="assets/magic.js{V}"></script><script>{JS}{js}</script><script src="assets/mobile-menu.js{V}" defer></script><script src="assets/menu-init.js{V}" defer></script><script src="assets/ui.js{V}" defer></script></body></html>""")
 
 CTA = f"""<section style="padding-top:0"><div class="wrap"><div class="contact reveal">
 <div><div class="eyebrow" style="color:#e2a571">Start here</div><h2 style="margin-top:12px">Tell Steve about <em>your project.</em></h2><p>Lot address, rough size, and when you want to start. He'll text you back himself.</p></div>
