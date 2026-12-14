@@ -68,16 +68,43 @@ section{padding:96px 0}
 .build{background:var(--paper2)}
 .build-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .steps{list-style:none;counter-reset:s}
-.steps li{counter-increment:s;padding:18px 0 18px 56px;border-bottom:1px solid var(--line);position:relative;opacity:.35;transition:opacity .4s}
+.steps li{counter-increment:s;padding:18px 0 18px 56px;border-bottom:1px solid var(--line);position:relative;opacity:1;transition:opacity .4s}
+.steps li.dim{opacity:.35}
 .steps li.on{opacity:1}
 .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:18px;font-family:Fraunces,serif;color:var(--cu);font-size:1.3rem}
 .steps b{display:block;font-size:1.05rem}
 .steps span{color:var(--mute);font-size:.95rem}
 #house{width:100%;height:auto}
-#house .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#house .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:0}
 #house .cu{stroke:var(--cu)}
 .progress{height:4px;background:var(--line);border-radius:4px;margin-top:18px;overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:var(--cu)}
+.progress i{display:block;height:100%;width:100%;background:var(--cu);transition:width .4s ease}
+.build-active .progress i{width:0}
+.build-active .steps li:not(.on){opacity:.35}
+.build-active #house .ln{stroke-dashoffset:var(--l, 0)}
+.build-complete .progress i{width:100%}
+.build-complete .steps li{opacity:1}
+.build-complete #house .ln{stroke-dashoffset:0 !important}
+
+/* Fallback for reduced motion: show everything */
+@media (prefers-reduced-motion: reduce) {
+  .steps li{opacity:1 !important}
+  .progress i{width:100% !important}
+  #house .ln{stroke-dashoffset:0 !important}
+  .build-active .progress i{width:100% !important}
+  .build-active .steps li:not(.on){opacity:1 !important}
+  .build-active #house .ln{stroke-dashoffset:0 !important}
+}
+
+/* No-JS fallback: show everything when JS doesn't run */
+.no-js .steps li{opacity:1}
+.no-js .progress i{width:100%}
+.no-js #house .ln{stroke-dashoffset:0 !important}
+.no-js .build{background:var(--paper2)}
+
+/* Ensure house SVG paths are ready for animation */
+#house .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#house .cu{stroke:var(--cu)}
 @media(max-width:860px){.build-grid{grid-template-columns:1fr}}
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}

@@ -10,6 +10,9 @@
   +'.gpref .t{display:flex;flex-direction:column;gap:3px;white-space:nowrap}'
   +'.gpref .t small{font-weight:500;font-size:11.5px;color:#5f6368;letter-spacing:.01em}'
   +'.gpref .star{color:#FBBC05;margin-right:2px}'
+  +'.gpref .note{font-size:11px;color:#5f6368;white-space:nowrap;margin-left:4px}'
+  +'.gpref .desktop-text{display:inline}'
+  +'.gpref .mobile-text{display:none}'
   +'.gcard{margin:26px auto 0;max-width:460px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:#fff;color:#1f1f1f;border:1px solid rgba(0,0,0,.1);box-shadow:0 18px 40px -20px rgba(0,0,0,.35);text-align:left}'
   +'.gcard .g{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.gcard .g svg{width:24px;height:24px}'
   +'.gcard b{display:block;font:700 16px/1.25 Inter,system-ui,sans-serif}.gcard span.s{display:block;font:400 13.5px/1.4 Inter,system-ui,sans-serif;color:#5f6368;margin-top:3px}'
@@ -17,13 +20,15 @@
   +'@media(max-width:480px){.gcard{align-items:flex-start;padding:14px}.gcard a{width:100%;justify-content:center}}'
   +'@keyframes gpring{0%{opacity:.7;transform:scale(.85)}70%,100%{opacity:0;transform:scale(1.35)}}'
   +'.menu-open .gpref,.gpref.hide{opacity:0;pointer-events:none}'
-  +'@media(max-width:760px){.gpref{left:12px;bottom:14px;height:44px;padding:0 14px 0 6px;font-size:14px;gap:8px}.gpref .g{width:32px;height:32px}.gpref .t small{display:none}}'
+  +'@media(max-width:760px){.gpref{left:12px;bottom:14px;height:44px;padding:0 14px 0 6px;font-size:14px;gap:8px}.gpref .g{width:32px;height:32px}.gpref .t small{display:none}.gpref .note{display:none}.gpref .desktop-text{display:none}.gpref .mobile-text{display:inline}}'
   +'@media(prefers-reduced-motion:reduce){.gpref .g:after{animation:none}.gpref{transition:none}}';
   var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
   var a=document.createElement('a');a.className='gpref';a.target='_blank';a.rel='noopener';
   a.href='https://www.google.com/preferences/source?q='+encodeURIComponent(D);
   a.setAttribute('aria-label','Add us as a preferred source on Google');
-  a.innerHTML='<span class="g" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span class="t"><span><span class="star">&#9733;</span>Add us on Google</span><small>Make us a preferred source</small></span>';
+  // Desktop: "★ Add us as a preferred source on Google" + note
+  // Mobile: "★ Add us on Google" (small text and note hidden via CSS)
+  a.innerHTML='<span class="g" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span class="t"><span><span class="star">&#9733;</span><span class="desktop-text">Add us as a preferred source on Google</span><span class="mobile-text">Add us on Google</span></span><small>Make us a preferred source</small></span><span class="note">You\'ll stay on this site</span>';
   document.body.appendChild(a);
   var GSVG=a.querySelector('.g').innerHTML;
   window.gprefCard=function(){return '<div class="gcard"><span class="g" aria-hidden="true">'+GSVG+'</span><div><b>One more thing: add us on Google</b><span class="s">Takes 5 seconds. Our tips and updates show up first when you search.</span><a href="'+a.href+'" target="_blank" rel="noopener">&#9733; Add us as a preferred source</a></div></div>'};
