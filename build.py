@@ -105,7 +105,7 @@ def page(fn, title, desc, body, js=''):
 <script>document.documentElement.classList.remove('no-js')</script>
 <meta name="robots" content="noindex,nofollow"><title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONTS}
-<link rel="stylesheet" href="assets/site.css{V}"><link rel="stylesheet" href="assets/extra.css{V}"><link rel="stylesheet" href="assets/magic.css{V}"><link rel="stylesheet" href="assets/ui.css{V}"><link rel="stylesheet" href="assets/mobile-menu.css{V}"><script src="assets/pref.js{V}" data-domain="ari-builds.github.io/blumer-homes-preview" defer></script></head><body data-site="blumer">
+<link rel="stylesheet" href="assets/site.css{V}"><link rel="stylesheet" href="assets/extra.css{V}"><link rel="stylesheet" href="assets/magic.css{V}"><link rel="stylesheet" href="assets/ui.css{V}"><link rel="stylesheet" href="assets/mobile-menu.css{V}"><script src="assets/pref.js{V}" data-domain="ari-builds.github.io/blumer-homes-preview" defer></script><script src="https://ari-builds.github.io/netclicks-jobs/insight/nc-insight.js" data-site="blumer-homes" async defer></script></head><body data-site="blumer">
 <div class="preview">Private preview built for Steve Blumer by NetClicks by Ari. Real photos and words from the old blumerhomes.ca.</div>
 <header><div class="wrap"><nav><a class="logo" href="index.html">Blumer <span>Homes</span></a><div class="links">{nav}</div><a class="navcall" href="{TEL}">Text Steve</a></nav></div></header>
 {body}
