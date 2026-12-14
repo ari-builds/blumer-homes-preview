@@ -1,0 +1,111 @@
+/**
+ * Reveal system for Blumer Homes
+ * IntersectionObserver-based scroll reveals that work on iOS Safari
+ * - threshold: 0, rootMargin: '0px 0px -10% 0px'
+ * - Adds .is-in class on enter
+ * - Respects prefers-reduced-motion
+ * - Failsafe: reveals all after 2.5s
+ * - Elements in view on load animate immediately
+ */
+(function () {
+  'use strict';
+
+  // Selectors for all revealable elements
+  const REVEAL_SELECTORS = [
+    '.reveal',
+    '.clip',
+    '.bars',
+    '.curve',
+    '.steps li',
+    '.progress i',
+    '#house .ln',
+    '.q',
+    '.scard',
+    '.card',
+    '.person',
+    '.fact',
+    '.way'
+  ].join(',');
+
+  // Check for reduced motion preference
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Enable JS reveal system by adding class to html
+  document.documentElement.classList.add('js-reveal');
+
+  // If reduced motion, reveal everything immediately and exit
+  if (prefersReducedMotion) {
+    revealAll();
+    return;
+  }
+
+  // Get all reveal elements
+  const elements = Array.from(document.querySelectorAll(REVEAL_SELECTORS));
+  if (!elements.length) return;
+
+  // Track which elements have been revealed
+  const revealed = new WeakSet();
+
+  // Reveal a single element
+  function reveal(el) {
+    if (revealed.has(el)) return;
+    revealed.add(el);
+    el.classList.add('is-in');
+    // Clear will-change after animation
+    setTimeout(() => {
+      el.style.willChange = 'auto';
+    }, 900); // slightly longer than max transition
+  }
+
+  // Reveal all remaining elements (failsafe)
+  function revealAll() {
+    elements.forEach(el => {
+      if (!revealed.has(el)) {
+        reveal(el);
+      }
+    });
+  }
+
+  // Check if element is in viewport (for initial load check)
+  function isInViewport(el) {
+    const rect = el.getBoundingClientRect();
+    return (
+      rect.top < window.innerHeight &&
+      rect.bottom > 0 &&
+      rect.left < window.innerWidth &&
+      rect.right > 0
+    );
+  }
+
+  // IntersectionObserver with iOS-friendly settings
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        reveal(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0,
+    rootMargin: '0px 0px -10% 0px'
+  });
+
+  // Observe all elements
+  elements.forEach(el => {
+    // Elements already in view on load: reveal immediately with a tiny delay
+    // to allow the browser to paint the initial state first
+    if (isInViewport(el)) {
+      setTimeout(() => reveal(el), 0);
+      // Don't observe elements already revealed
+    } else {
+      observer.observe(el);
+    }
+  });
+
+  // Failsafe: reveal everything after 2.5s
+  setTimeout(revealAll, 2500);
+
+  // Also handle dynamic content (if any added later)
+  // Export for manual triggering if needed
+  window.RevealSystem = { reveal, revealAll, observer };
+})();
