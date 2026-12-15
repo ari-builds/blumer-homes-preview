@@ -1,61 +1,124 @@
 const { webkit } = require('playwright');
 
-async function testDebug() {
-  const browser = await webkit.launch({ headless: true });
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
-  });
-  const page = await context.newPage();
+const SITES = [
+  { name: 'grand-ascension', url: 'https://ari-builds.github.io/grand-ascension-preview/' },
+  { name: 'blumer-homes', url: 'https://ari-builds.github.io/blumer-homes-preview/' },
+  { name: 'netclicks', url: 'https://ari-builds.github.io/netclicks-site-v2-preview/' }
+];
 
-  page.on('console', msg => console.log(`[CONSOLE ${msg.type()}] ${msg.text()}`));
-  page.on('pageerror', err => console.log(`[PAGE ERROR] ${err.message}\n${err.stack}`));
+async function debugSite(browser, site) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 
-  await page.goto('http://localhost:8080', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(1000);
+  page.on('console', msg => console.log(`  [CONSOLE] ${msg.type()}: ${msg.text()}`));
+  page.on('pageerror', err => console.log(`  [ERROR] ${err.message}`));
 
-  // Check if paths exist and getTotalLength works
-  const result = await page.evaluate(() => {
-    const paths = [...document.querySelectorAll('#house .ln')];
-    console.log(`Found ${paths.length} paths`);
-    const results = [];
-    paths.forEach((p, i) => {
-      try {
-        const L = p.getTotalLength();
-        console.log(`Path ${i}: length=${L}`);
-        p.style.strokeDasharray = L;
-        p.style.strokeDashoffset = L;
-        p.dataset.l = L;
-        results.push({ index: i, length: L, dashoffset: p.style.strokeDashoffset });
-      } catch (e) {
-        console.log(`Path ${i} error: ${e.message}`);
-        results.push({ index: i, error: e.message });
+  try {
+    console.log(`\n=== ${site.name} ===`);
+    await page.goto(site.url, { waitUntil: 'networkidle', timeout: 30000 });
+    await page.waitForTimeout(2000);
+
+    // Check if burger exists
+    const burger = await page.$('.nc-burger');
+    console.log(`  Burger exists: ${!!burger}`);
+    if (burger) {
+      const burgerBox = await burger.boundingBox();
+      console.log(`  Burger position:`, burgerBox);
+      const burgerStyles = await burger.evaluate(el => window.getComputedStyle(el));
+      console.log(`  Burger display: ${burgerStyles.display}, visibility: ${burgerStyles.visibility}, opacity: ${burgerStyles.opacity}`);
+    }
+
+    // Check if menu exists (even if closed)
+    const menu = await page.$('.nc-menu');
+    console.log(`  Menu (.nc-menu) exists: ${!!menu}`);
+    if (menu) {
+      const menuStyles = await menu.evaluate(el => window.getComputedStyle(el));
+      console.log(`  Menu display: ${menuStyles.display}, visibility: ${menuStyles.visibility}, opacity: ${menuStyles.opacity}`);
+    }
+
+    // Check if menu is open
+    const openMenu = await page.$('.nc-menu.open');
+    console.log(`  Menu open (.nc-menu.open) exists: ${!!openMenu}`);
+
+    // Check body class
+    const bodyClass = await page.$eval('body', el => el.className);
+    console.log(`  Body class: ${bodyClass}`);
+
+    // Click burger
+    if (burger) {
+      console.log('  Clicking burger...');
+      await burger.click();
+      await page.waitForTimeout(1000);
+
+      // Check body class after click
+      const bodyClassAfter = await page.$eval('body', el => el.className);
+      console.log(`  Body class after click: ${bodyClassAfter}`);
+
+      // Check menu after click
+      const openMenuAfter = await page.$('.nc-menu.open');
+      console.log(`  Menu open after click: ${!!openMenuAfter}`);
+
+      if (openMenuAfter) {
+        const menuBox = await openMenuAfter.boundingBox();
+        console.log(`  Menu box:`, menuBox);
+
+        // Check links
+        const links = await page.$$('.nc-menu__group a');
+        console.log(`  Number of links: ${links.length}`);
+        for (let i = 0; i < Math.min(3, links.length); i++) {
+          const box = await links[i].boundingBox();
+          const styles = await links[i].evaluate(el => window.getComputedStyle(el));
+          console.log(`    Link ${i}: box=${JSON.stringify(box)}, display=${styles.display}, minHeight=${styles.minHeight}`);
+        }
+
+        // Check CTA
+        const cta = await page.$('.nc-menu__cta-btn');
+        if (cta) {
+          const ctaBox = await cta.boundingBox();
+          const ctaStyles = await cta.evaluate(el => window.getComputedStyle(el));
+          console.log(`  CTA box:`, ctaBox);
+        }
+
+        // Check floating elements
+        const floatingSelectors = ['#gaChatOpen', '.cw', '.chat-widget', '.sticky', '.mcall', '.pref-source', '.gcard'];
+        for (const sel of floatingSelectors) {
+          const el = await page.$(sel);
+          if (el) {
+            const styles = await el.evaluate(el => window.getComputedStyle(el));
+            console.log(`  Floating ${sel}: display=${styles.display}, visibility=${styles.visibility}, opacity=${styles.opacity}`);
+          }
+        }
       }
-    });
-    return results;
-  });
+    }
 
-  console.log('Results:', JSON.stringify(result, null, 2));
+    // Check CSS is loaded
+    const mobileMenuCSS = await page.$('link[href*="mobile-menu.css"]');
+    console.log(`  Mobile menu CSS link: ${!!mobileMenuCSS}`);
 
-  // Check animation state after scroll
-  await page.evaluate(() => window.scrollTo(0, 2000));
-  await page.waitForTimeout(500);
+    // Check JS loaded
+    const mobileMenuJS = await page.$('script[src*="mobile-menu.js"]');
+    console.log(`  Mobile menu JS script: ${!!mobileMenuJS}`);
+    const menuInitJS = await page.$('script[src*="menu-init.js"]');
+    console.log(`  Menu init JS script: ${!!menuInitJS}`);
 
-  const animState = await page.evaluate(() => {
-    const paths = [...document.querySelectorAll('#house .ln')];
-    const steps = [...document.querySelectorAll('#steps li')];
-    const bar = document.getElementById('bar');
-    return {
-      paths: paths.map(p => p.style.strokeDashoffset),
-      steps: steps.map(s => s.className),
-      bar: bar.style.width,
-      sectionClass: document.querySelector('.build')?.className
-    };
-  });
+    // Check if NCMobileMenu is defined
+    const ncMobileMenu = await page.evaluate(() => typeof window.NCMobileMenu);
+    console.log(`  window.NCMobileMenu: ${ncMobileMenu}`);
 
-  console.log('Animation state:', JSON.stringify(animState, null, 2));
+  } catch (error) {
+    console.log(`  ERROR: ${error.message}`);
+  }
+
+  await page.close();
+}
+
+async function runDebug() {
+  const browser = await webkit.launch({ headless: true });
+
+  for (const site of SITES) {
+    await debugSite(browser, site);
+  }
 
   await browser.close();
 }
 
-testDebug().catch(console.error);
+runDebug().catch(console.error);

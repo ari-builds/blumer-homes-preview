@@ -157,7 +157,7 @@
   font-weight: 500;
   font-family: var(--nc-font-body);
 }
-.nc-menu__group a {
+.nc-menu .nc-menu__group a {
   display: flex;
   align-items: center;
   min-height: 44px;
