@@ -146,6 +146,15 @@
 /* ---- Menu Groups ---- */
 .nc-menu__groups {
   display: block;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  /* Override site.css global nav styles */
+  align-items: normal;
+  justify-content: normal;
+  gap: 0;
+  flex-direction: initial;
+  flex-wrap: initial;
 }
 .nc-menu__group {
   margin-bottom: 1.6rem;
