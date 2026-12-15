@@ -83,6 +83,8 @@
   transform: translateX(-100%);
   transition: transform 0.3s ease;
   box-shadow: var(--nc-shadow);
+  display: flex;
+  flex-direction: column;
 }
 .nc-menu.open .nc-menu__inner {
   transform: none;
@@ -146,7 +148,7 @@
 /* ---- Menu Groups ---- */
 .nc-menu__groups {
   display: grid;
-  height: auto;
+  flex: 1;
   min-height: 0;
   gap: 1.6rem;
 }
@@ -183,6 +185,7 @@
   margin-top: 2rem;
   padding-top: 1.4rem;
   border-top: 1px solid var(--nc-menu-line);
+  flex-shrink: 0;
 }
 .nc-menu__cta-btn {
   display: block;
@@ -209,6 +212,7 @@
   color: var(--nc-menu-text-muted);
   text-align: center;
   font-family: var(--nc-font-body);
+  flex-shrink: 0;
 }
 
 /* ---- Body state when menu open ---- */
