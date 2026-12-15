@@ -75,7 +75,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  height: 100%;
+  bottom: 0;
   width: var(--nc-menu-width);
   background: var(--nc-menu-bg);
   overflow-y: auto;
