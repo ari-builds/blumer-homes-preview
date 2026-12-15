@@ -63,6 +63,9 @@
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s ease;
+  /* iOS Safari: ensure full viewport height */
+  height: 100vh;
+  height: 100dvh;
 }
 .nc-menu.open {
   opacity: 1;
@@ -72,7 +75,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  bottom: 0;
+  height: 100%;
   width: var(--nc-menu-width);
   background: var(--nc-menu-bg);
   overflow-y: auto;
@@ -155,7 +158,9 @@
   font-family: var(--nc-font-body);
 }
 .nc-menu__group a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.42rem 0;
   font-size: 1.02rem;
   color: var(--nc-menu-text);
@@ -216,6 +221,7 @@ body.nc-menu-open .mcall,
 body.nc-menu-open .pref-source,
 body.nc-menu-open .gcard {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -242,6 +248,13 @@ body.nc-menu-open .gcard {
 }
 
 /* ---- Burger always visible (like reference site: also works on desktop) ---- */
+/* ---- Desktop: hide burger on wide screens ---- */
+@media (min-width: 1280px) {
+  .nc-burger {
+    display: none !important;
+  }
+}
+
 /* ---- Blumer Homes brand theming ---- */
 :root {
   --nc-menu-bg: #f6f1e8;
