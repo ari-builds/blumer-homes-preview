@@ -147,6 +147,7 @@
 .nc-menu__groups {
   display: grid;
   height: auto;
+  min-height: 0;
   gap: 1.6rem;
 }
 .nc-menu__group h4 {
