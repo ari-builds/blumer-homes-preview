@@ -21,6 +21,7 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     '.curve',
     '.steps li',
     '.progress i',
+    '#house .ln',
     '.q',
     '.scard',
     '.card',
@@ -81,9 +82,7 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 
   // Optional: rAF-throttled scroll fallback for extreme iOS Safari edge cases
   // Only activates if an element is in viewport but missed by observers (rare)
-  let fallbackScheduled = false;
   function scrollFallback() {
-    fallbackScheduled = false;
     elements.forEach(el => {
       if (isInViewport(el) && !el.classList.contains('is-in')) reveal(el);
     });
@@ -96,13 +95,8 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     exitObserver.observe(el);
   });
 
-  // Scroll fallback: rAF-throttled to maintain 60fps
-  window.addEventListener('scroll', () => {
-    if (!fallbackScheduled) {
-      fallbackScheduled = true;
-      requestAnimationFrame(scrollFallback);
-    }
-  }, { passive: true });
+  // Scroll fallback - runs synchronously on scroll for immediate effect
+  window.addEventListener('scroll', scrollFallback, { passive: true });
 
   // Smart failsafe: only if NO observer ever fired (broken IO), NOT after idle
   // Working observers fire immediately on observe(), so this never triggers normally
