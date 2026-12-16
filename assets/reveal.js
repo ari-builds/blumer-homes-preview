@@ -12,6 +12,7 @@
   'use strict';
 
   // Selectors for all revealable elements
+  // Note: #house .ln is animated by custom scroll-based JS in index.html, not by reveal system
   const REVEAL_SELECTORS = [
     '.reveal',
     '.clip',
@@ -19,7 +20,6 @@
     '.curve',
     '.steps li',
     '.progress i',
-    '#house .ln',
     '.q',
     '.scard',
     '.card',

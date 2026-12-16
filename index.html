@@ -28,7 +28,7 @@
 </div></div>
 </section>
 
-<div class="marq"><div><span>West Coast Modern</span><span>Traditional Elegance</span><span>Contemporary Showstopper</span><span>Walnut Kitchen</span><span>Contemporary Infill</span><span>Transitional 2-Storey</span><span>Sophisticated and Traditional</span><span>Beauty on a Budget</span><span>Dignified Duplex</span><span>Glenmore Sailing Club</span><span>West Coast Modern</span><span>Traditional Elegance</span><span>Contemporary Showstopper</span><span>Walnut Kitchen</span><span>Contemporary Infill</span><span>Transitional 2-Storey</span><span>Sophisticated and Traditional</span><span>Beauty on a Budget</span><span>Dignified Duplex</span><span>Glenmore Sailing Club</span></div></div><section id="ways"><div class="wrap">
+<div class="marq"><div><span>West Coast Modern</span><span>Traditional Elegance</span><span>Contemporary Showstopper</span><span>Walnut Kitchen</span><span>Contemporary Infill</span><span>Transitional 2-Storey</span><span>Sophisticated and Traditional</span><span>Beauty on a Budget</span><span>Dignified Duplex</span><span>Glenmore Sailing Club</span><span>West Coast Modern</span><span>Traditional Elegance</span><span>Contemporary Showstopper</span><span>Walnut Kitchen</span><span>Contemporary Infill</span><span>Transitional 2-Storey</span><span>Sophisticated and Traditional</span><span>Beauty on a Budget</span><span>Dignified Duplex</span><span>Glenmore Sailing Club</span></div></div><section id="ways" class="ways-stack"><div class="wrap">
 <div class="head reveal"><div class="eyebrow">How we build</div><h2>Three ways to build. <em>Pick what fits.</em></h2><p>Every option uses Steve's trades, suppliers and site supervisors. The difference is who buys the land and who pays the invoices.</p></div>
 <div class="ways">
 <div class="way best reveal"><span class="tag">Lowest cost</span><div class="n">01</div><h3>We project manage your build</h3><p>You buy the land and pay the construction invoices. We do everything else: permits, demolition, design, plans and construction. You pay builder's cost for all of it.</p></div>
@@ -77,8 +77,8 @@
 <div class="ctas reveal" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-cu" href="sms:+14039230015">Text Steve</a><a class="btn btn-line" href="about.html">Read the full story</a></div>
 </div></section>
 
-<section class="build"><div class="wrap build-grid">
-<div>
+<section class="build build-sticky"><div class="wrap build-grid">
+<div class="reveal">
 <div class="eyebrow">From lot to keys</div>
 <h2 style="margin:12px 0 26px">One person runs <em>the whole build.</em></h2>
 <ol class="steps" id="steps">
@@ -90,7 +90,7 @@
 </ol>
 <div class="progress"><i id="bar"></i></div>
 </div>
-<svg id="house" viewBox="0 0 520 440" aria-hidden="true">
+<svg id="house" viewBox="0 0 520 440" aria-hidden="true" class="reveal">
 <path class="ln" d="M20 400 H500"/>
 <path class="ln cu" d="M70 400 V230 H450 V400"/>
 <path class="ln" d="M50 240 L260 80 L470 240"/>
@@ -309,6 +309,67 @@ function go(k){i=k;qs.forEach((q,j)=>q.classList.toggle('on',j===i));[...dots.ch
       }
     }
   }, 100);
+})();
+// Ways card stacking - highlight active card on scroll
+(function(){
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const waysSection = document.querySelector('#ways');
+  const wayCards = [...document.querySelectorAll('#ways .way')];
+  if (!waysSection || !wayCards.length || prefersReduced) return;
+
+  function updateActiveWay() {
+    const rect = waysSection.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // Section is in viewport
+    if (rect.bottom < 0 || rect.top > vh) {
+      wayCards.forEach(c => c.classList.remove('is-active'));
+      return;
+    }
+    // Find which card is most centered in viewport
+    let bestIdx = -1;
+    let bestDist = Infinity;
+    wayCards.forEach((card, i) => {
+      const cr = card.getBoundingClientRect();
+      const cardCenter = cr.top + cr.height / 2;
+      const viewportCenter = vh / 2;
+      const dist = Math.abs(cardCenter - viewportCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    });
+    wayCards.forEach((card, i) => {
+      card.classList.toggle('is-active', i === bestIdx);
+    });
+  }
+
+  // Throttled scroll handler
+  let ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        updateActiveWay();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  // Use IntersectionObserver to attach scroll listener only when section is near
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        window.addEventListener('scroll', onScroll, {passive: true});
+        updateActiveWay();
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '200px 0px', threshold: 0 });
+
+  observer.observe(waysSection);
+
+  // Initial check
+  setTimeout(updateActiveWay, 100);
 })();
 // lightbox
 const lb=document.getElementById('lb');document.querySelectorAll('.gal figure').forEach(f=>f.onclick=()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
