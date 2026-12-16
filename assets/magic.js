@@ -60,8 +60,7 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     return rect.bottom <= 0 || rect.top >= window.innerHeight;
   }
 
-  // Scroll fallback: ensure all elements in viewport have .is-in
-  let scrollFallbackTimer = null;
+  // Scroll fallback: ensure all elements in viewport have .is-in (runs synchronously on scroll)
   function scrollFallback() {
     elements.forEach(el => {
       if (isInViewport(el) && !el.classList.contains('is-in')) {
@@ -90,14 +89,8 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     observer.observe(el);
   });
 
-  // Scroll fallback - throttled
-  window.addEventListener('scroll', () => {
-    if (scrollFallbackTimer) return;
-    scrollFallbackTimer = requestAnimationFrame(() => {
-      scrollFallback();
-      scrollFallbackTimer = null;
-    });
-  }, { passive: true });
+  // Scroll fallback - runs synchronously on scroll for immediate effect
+  window.addEventListener('scroll', scrollFallback, { passive: true });
 
   setTimeout(() => {
     elements.forEach(el => {
