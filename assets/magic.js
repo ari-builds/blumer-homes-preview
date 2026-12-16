@@ -6,6 +6,7 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 
 /* Reveal system: IntersectionObserver-based scroll reveals that replay in both directions.
  * - Adds .is-in class on enter, removes when fully out of viewport (above or below)
+ * - Scroll fallback ensures elements in viewport always have .is-in
  * - Respects prefers-reduced-motion
  * - Elements in view on load animate immediately
  * - Failsafe: reveals all after 2.5s */
@@ -59,6 +60,16 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     return rect.bottom <= 0 || rect.top >= window.innerHeight;
   }
 
+  // Scroll fallback: ensure all elements in viewport have .is-in
+  let scrollFallbackTimer = null;
+  function scrollFallback() {
+    elements.forEach(el => {
+      if (isInViewport(el) && !el.classList.contains('is-in')) {
+        reveal(el);
+      }
+    });
+  }
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -78,6 +89,15 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     }
     observer.observe(el);
   });
+
+  // Scroll fallback - throttled
+  window.addEventListener('scroll', () => {
+    if (scrollFallbackTimer) return;
+    scrollFallbackTimer = requestAnimationFrame(() => {
+      scrollFallback();
+      scrollFallbackTimer = null;
+    });
+  }, { passive: true });
 
   setTimeout(() => {
     elements.forEach(el => {
