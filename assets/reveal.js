@@ -93,7 +93,7 @@
     return rect.bottom <= 0 || rect.top >= window.innerHeight;
   }
 
-  // IntersectionObserver with NO rootMargin - use actual viewport for accurate re-entry
+  // IntersectionObserver with rootMargin for earlier triggers (10% before element enters)
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -104,7 +104,7 @@
     });
   }, {
     threshold: 0,
-    rootMargin: '0px'
+    rootMargin: '0px 0px -10% 0px'
   });
 
   // Observe all elements
