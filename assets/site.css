@@ -115,6 +115,7 @@ section{padding:96px 0}
 .build-sticky #house { position: sticky; top: 120px; align-self: start; }
 .build-sticky .progress { position: sticky; top: calc(120px + 100%); margin-top: 18px; }
 @media (max-width: 860px) {
+  .build-sticky .build-grid { grid-template-columns: 1fr; gap: 32px; }
   .build-sticky .steps { position: static; max-height: none; padding-right: 0; }
   .build-sticky #house { position: static; }
   .build-sticky .progress { position: static; }
