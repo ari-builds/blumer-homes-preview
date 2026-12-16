@@ -1,11 +1,12 @@
 /**
  * Reveal system for Blumer Homes
  * IntersectionObserver-based scroll reveals that work on iOS Safari
- * - threshold: 0, rootMargin: '0px 0px -10% 0px'
+ * - threshold: 0, rootMargin: '0px' (no margin - use actual viewport)
  * - Adds .is-in class on enter, removes when fully out of viewport (up or down)
  * - Respects prefers-reduced-motion
  * - Failsafe: reveals all after 2.5s
  * - Elements in view on load animate immediately
+ * - Progressive enhancement: CSS animation-timeline: view() for supporting browsers
  */
 (function () {
   'use strict';
@@ -42,6 +43,14 @@
   // Get all reveal elements
   const elements = Array.from(document.querySelectorAll(REVEAL_SELECTORS));
   if (!elements.length) return;
+
+  // Check if browser supports CSS scroll-driven animations (animation-timeline: view())
+  const supportsScrollTimeline = CSS.supports('animation-timeline', 'view()') ||
+                                 CSS.supports('animation-timeline', 'view(axis=block)');
+
+  // For elements that will use CSS scroll-driven animations, we can skip JS observation
+  // But we still need JS for: clip-path reveals, staggered delays, and iOS Safari fallback
+  // So we'll use JS for all, but could optimize later
 
   // Reveal a single element
   function reveal(el) {
@@ -84,7 +93,7 @@
     return rect.bottom <= 0 || rect.top >= window.innerHeight;
   }
 
-  // IntersectionObserver with iOS-friendly settings
+  // IntersectionObserver with NO rootMargin - use actual viewport for accurate re-entry
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -95,7 +104,7 @@
     });
   }, {
     threshold: 0,
-    rootMargin: '0px 0px -10% 0px'
+    rootMargin: '0px'
   });
 
   // Observe all elements
