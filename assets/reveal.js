@@ -2,7 +2,7 @@
  * Reveal system for Blumer Homes
  * IntersectionObserver-based scroll reveals that work on iOS Safari
  * - threshold: 0, rootMargin: '0px 0px -10% 0px'
- * - Adds .is-in class on enter
+ * - Adds .is-in class on enter, removes when fully out of viewport (up or down)
  * - Respects prefers-reduced-motion
  * - Failsafe: reveals all after 2.5s
  * - Elements in view on load animate immediately
@@ -43,13 +43,8 @@
   const elements = Array.from(document.querySelectorAll(REVEAL_SELECTORS));
   if (!elements.length) return;
 
-  // Track which elements have been revealed
-  const revealed = new WeakSet();
-
   // Reveal a single element
   function reveal(el) {
-    if (revealed.has(el)) return;
-    revealed.add(el);
     el.classList.add('is-in');
     // Clear will-change after animation
     setTimeout(() => {
@@ -57,10 +52,16 @@
     }, 900); // slightly longer than max transition
   }
 
+  // Hide a single element (when it leaves viewport)
+  function hide(el) {
+    el.classList.remove('is-in');
+    el.style.willChange = 'opacity, transform';
+  }
+
   // Reveal all remaining elements (failsafe)
   function revealAll() {
     elements.forEach(el => {
-      if (!revealed.has(el)) {
+      if (!el.classList.contains('is-in')) {
         reveal(el);
       }
     });
@@ -77,12 +78,19 @@
     );
   }
 
+  // Check if element is fully out of viewport (above or below)
+  function isFullyOutOfViewport(el) {
+    const rect = el.getBoundingClientRect();
+    return rect.bottom <= 0 || rect.top >= window.innerHeight;
+  }
+
   // IntersectionObserver with iOS-friendly settings
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         reveal(entry.target);
-        observer.unobserve(entry.target);
+      } else if (isFullyOutOfViewport(entry.target)) {
+        hide(entry.target);
       }
     });
   }, {
@@ -96,10 +104,8 @@
     // to allow the browser to paint the initial state first
     if (isInViewport(el)) {
       setTimeout(() => reveal(el), 0);
-      // Don't observe elements already revealed
-    } else {
-      observer.observe(el);
     }
+    observer.observe(el);
   });
 
   // Failsafe: reveal everything after 2.5s
@@ -107,5 +113,5 @@
 
   // Also handle dynamic content (if any added later)
   // Export for manual triggering if needed
-  window.RevealSystem = { reveal, revealAll, observer };
+  window.RevealSystem = { reveal, revealAll, observer, hide };
 })();
