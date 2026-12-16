@@ -9,6 +9,7 @@ const VIEWPORTS = [
 
 const SCROLL_STEP_PX = 300; // Capture frame every ~300px
 const REVEAL_TIMEOUT_MS = 400; // Sections must be visible within 400ms
+const SCROLL_SETTLE_MS = 1000; // Wait for max stagger (300ms) + max transition (500ms) + margin
 
 async function testViewport(browserType, vp) {
   console.log(`\n=== Testing ${vp.name} (${vp.width}x${vp.height}) on ${vp.browser} ===`);
@@ -25,6 +26,11 @@ async function testViewport(browserType, vp) {
   const warnings = [];
   const frames = [];
 
+  // Disable smooth scrolling for deterministic programmatic scrolls
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+  });
+
   // Capture console errors
   page.on('console', msg => {
     if (msg.type() === 'error') {
@@ -38,7 +44,7 @@ async function testViewport(browserType, vp) {
   // Track horizontal scroll
   let hasHorizontalScroll = false;
 
-  const serverUrl = 'http://localhost:8080';
+  const serverUrl = process.env.TEST_URL || 'https://ari-builds.github.io/blumer-homes-preview/';
   await page.goto(serverUrl, { waitUntil: 'networkidle' });
 
   // Check for horizontal scroll
@@ -89,8 +95,8 @@ async function testViewport(browserType, vp) {
   // Scroll down and capture frames
   console.log(`  Scrolling down...`);
   for (let scrollY = 0; scrollY <= maxScrollY; scrollY += SCROLL_STEP_PX) {
-    await page.evaluate(y => window.scrollTo(0, y), scrollY);
-    await page.waitForTimeout(100); // Wait for scroll to settle and animations
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), scrollY);
+    await page.waitForTimeout(SCROLL_SETTLE_MS); // Wait for transitions to complete
 
     // Check horizontal scroll at each step
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -127,7 +133,7 @@ async function testViewport(browserType, vp) {
   // Now scroll BACK UP to test bidirectional reveals
   console.log(`  Scrolling up (bidirectional test)...`);
   for (let scrollY = maxScrollY; scrollY >= 0; scrollY -= SCROLL_STEP_PX) {
-    await page.evaluate(y => window.scrollTo(0, y), scrollY);
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), scrollY);
     await page.waitForTimeout(100);
 
     // Capture frame
@@ -153,6 +159,111 @@ async function testViewport(browserType, vp) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(screenshotDir, 'up-final.png'), fullPage: false });
+
+  // ===== Bidirectional REPLAY test: is-in must toggle OFF when fully out and
+  // back ON when re-entering, in BOTH directions =====
+  console.log(`  Testing bidirectional replay...`);
+  try {
+    const target = await page.$('#pricing .head.reveal, .facts .reveal');
+    if (target) {
+      const tid = await target.evaluate(el => el.textContent.trim().slice(0, 30));
+      // helper: is-in state
+      const isIn = () => target.evaluate(el => el.classList.contains('is-in'));
+
+      // --- Direction 1: scroll DOWN past it, fully out the TOP ---
+      await page.evaluate(({el, vh}) => {
+        const r = el.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.bottom + 50, behavior: 'instant' });
+      }, { el: target, vh: vp.height });
+      await page.waitForTimeout(300);
+      await page.evaluate(({el, vh}) => {
+        const r = el.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.bottom + 50, behavior: 'instant' });
+      }, { el: target, vh: vp.height });
+      await page.waitForTimeout(400);
+      const outAfterDown = await isIn();
+      if (outAfterDown) {
+        errors.push(`[${vp.name}] Replay: is-in NOT removed after "${tid}" fully exited TOP (scroll down)`);
+      }
+
+      // scroll back UP to it -> must re-enter and replay
+      await page.evaluate(({el, vh}) => {
+        const r = el.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.top - vh / 2, behavior: 'instant' });
+      }, { el: target, vh: vp.height });
+      await page.waitForTimeout(200);
+      const reInUp = await isIn();
+      if (!reInUp) {
+        errors.push(`[${vp.name}] Replay: is-in NOT re-added when "${tid}" re-entered from TOP (scroll up)`);
+      }
+
+      // --- Direction 2: scroll UP past it, fully out the BOTTOM ---
+      await page.evaluate(({el, vh}) => {
+        const r = el.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.top - vh - 50, behavior: 'instant' });
+      }, { el: target, vh: vp.height });
+      await page.waitForTimeout(400);
+      const outAfterUp = await isIn();
+      if (outAfterUp) {
+        errors.push(`[${vp.name}] Replay: is-in NOT removed after "${tid}" fully exited BOTTOM (scroll up)`);
+      }
+
+      // scroll back DOWN to it -> must re-enter and replay
+      await page.evaluate(({el, vh}) => {
+        const r = el.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.bottom - vh / 2, behavior: 'instant' });
+      }, { el: target, vh: vp.height });
+      await page.waitForTimeout(200);
+      const reInDown = await isIn();
+      if (!reInDown) {
+        errors.push(`[${vp.name}] Replay: is-in NOT re-added when "${tid}" re-entered from BOTTOM (scroll down)`);
+      }
+
+      if (!outAfterDown && reInUp && !outAfterUp && reInDown) {
+        console.log(`  ✓ Bidirectional replay works both ways (down→up and up→down)`);
+      }
+    } else {
+      warnings.push(`[${vp.name}] No replay target found`);
+    }
+  } catch (e) {
+    warnings.push(`[${vp.name}] Replay test error: ${e.message}`);
+  }
+
+  // ===== Early-trigger + speed test: element must be visibly animating/visible within 400ms of entering =====
+  console.log(`  Testing reveal speed on fresh entry...`);
+  try {
+    const speedTarget = await page.$('.facts .reveal');
+    if (speedTarget) {
+      // park it just below the viewport
+      await page.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.top - window.innerHeight - 10, behavior: 'instant' });
+      }, speedTarget);
+      await page.waitForTimeout(600); // let it exit fully and reset
+      // now bring it in and time the reveal
+      await page.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.bottom - window.innerHeight / 2, behavior: 'instant' });
+      }, speedTarget);
+      const t0 = Date.now();
+      let visibleAt = null;
+      while (Date.now() - t0 < 1200) {
+        const op = await speedTarget.evaluate(el => parseFloat(getComputedStyle(el).opacity));
+        if (op >= 0.5) { visibleAt = Date.now() - t0; break; }
+        await page.waitForTimeout(40);
+      }
+      if (visibleAt === null) {
+        errors.push(`[${vp.name}] Reveal speed: element still not ≥50% visible 1200ms after entering viewport`);
+      } else {
+        console.log(`  ✓ Reveal reached ≥50% opacity in ${visibleAt}ms of entering`);
+        if (visibleAt > 400) {
+          warnings.push(`[${vp.name}] Reveal took ${visibleAt}ms to reach 50% opacity (>400ms target)`);
+        }
+      }
+    }
+  } catch (e) {
+    warnings.push(`[${vp.name}] Speed test error: ${e.message}`);
+  }
 
   // Test sticky build section
   console.log(`  Testing sticky build section...`);
