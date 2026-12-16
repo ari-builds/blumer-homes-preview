@@ -5,11 +5,12 @@ const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 
 /* Reveal system: IntersectionObserver-based scroll reveals that replay in both directions.
- * - Adds .is-in class on enter, removes when fully out of viewport (above or below)
- * - Scroll fallback ensures elements in viewport always have .is-in
- * - Respects prefers-reduced-motion
- * - Elements in view on load animate immediately
- * - Failsafe: reveals all after 2.5s */
+ * - Enter observer: threshold 0, rootMargin '0px 0px -10% 0px' (early trigger at 90% viewport)
+ * - Exit observer: threshold 0, no rootMargin (hides only when FULLY out of viewport, top or bottom)
+ * - Content never hidden while any part is on screen; replays on re-entry in BOTH directions
+ * - Respects prefers-reduced-motion (immediate visibility)
+ * - Failsafe ONLY if observer never fires at all (broken IO), NOT after idle timeout
+ * - js-reveal class added only after confirming IntersectionObserver support (no-JS safe) */
 (function(){
   'use strict';
 
@@ -20,7 +21,6 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     '.curve',
     '.steps li',
     '.progress i',
-    '#house .ln',
     '.q',
     '.scard',
     '.card',
@@ -28,18 +28,6 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     '.fact',
     '.way'
   ].join(',');
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  document.documentElement.classList.add('js-reveal');
-
-  if (prefersReducedMotion) {
-    $$(REVEAL_SELECTORS).forEach(el => el.classList.add('is-in'));
-    return;
-  }
-
-  const elements = $$(REVEAL_SELECTORS);
-  if (!elements.length) return;
 
   function reveal(el) {
     el.classList.add('is-in');
@@ -61,45 +49,72 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     return rect.bottom <= 0 || rect.top >= window.innerHeight;
   }
 
-  // Scroll fallback: ensure all elements in viewport have .is-in (runs synchronously on scroll)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const elements = $$(REVEAL_SELECTORS);
+
+  // If reduced motion, no elements, or IntersectionObserver unsupported:
+  // no js-reveal gating → content always visible (progressive enhancement)
+  if (prefersReducedMotion || !elements.length || typeof IntersectionObserver === 'undefined') {
+    return;
+  }
+
+  // Enable JS reveal system only when it can actually run
+  document.documentElement.classList.add('js-reveal');
+
+  let observerFired = false;
+
+  // ENTER observer: early trigger at 90% viewport line
+  const enterObserver = new IntersectionObserver((entries) => {
+    observerFired = true;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) reveal(entry.target);
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+
+  // EXIT observer: hides only when FULLY out of viewport (top OR bottom)
+  const exitObserver = new IntersectionObserver((entries) => {
+    observerFired = true;
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) hide(entry.target);
+    });
+  }, { threshold: 0 });
+
+  // Optional: rAF-throttled scroll fallback for extreme iOS Safari edge cases
+  // Only activates if an element is in viewport but missed by observers (rare)
+  let fallbackScheduled = false;
   function scrollFallback() {
+    fallbackScheduled = false;
     elements.forEach(el => {
-      if (isInViewport(el) && !el.classList.contains('is-in')) {
-        reveal(el);
-      }
+      if (isInViewport(el) && !el.classList.contains('is-in')) reveal(el);
     });
   }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        reveal(entry.target);
-      } else if (isFullyOutOfViewport(entry.target)) {
-        hide(entry.target);
-      }
-    });
-  }, {
-    threshold: 0,
-    rootMargin: '0px 0px -10% 0px'
-  });
-
+  // Initial pass: reveal elements already in viewport
   elements.forEach(el => {
-    if (isInViewport(el)) {
-      setTimeout(() => reveal(el), 0);
-    }
-    observer.observe(el);
+    if (isInViewport(el)) setTimeout(() => reveal(el), 0);
+    enterObserver.observe(el);
+    exitObserver.observe(el);
   });
 
-  // Scroll fallback - runs synchronously on scroll for immediate effect
-  window.addEventListener('scroll', scrollFallback, { passive: true });
+  // Scroll fallback: rAF-throttled to maintain 60fps
+  window.addEventListener('scroll', () => {
+    if (!fallbackScheduled) {
+      fallbackScheduled = true;
+      requestAnimationFrame(scrollFallback);
+    }
+  }, { passive: true });
 
+  // Smart failsafe: only if NO observer ever fired (broken IO), NOT after idle
+  // Working observers fire immediately on observe(), so this never triggers normally
   setTimeout(() => {
-    elements.forEach(el => {
-      if (!el.classList.contains('is-in')) reveal(el);
-    });
+    if (!observerFired) {
+      elements.forEach(el => { if (!el.classList.contains('is-in')) reveal(el); });
+      enterObserver.disconnect();
+      exitObserver.disconnect();
+    }
   }, 2500);
 
-  window.RevealSystem = { reveal, hide, observer };
+  window.RevealSystem = { reveal, hide, enterObserver, exitObserver };
 })();
 
 /* Count-up numbers */
