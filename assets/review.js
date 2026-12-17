@@ -594,31 +594,10 @@
 
   function toggleResolved(thread, comment) {
     const newResolved = !comment.resolved;
-    const payload = {
-      type: 'comment',
-      site: SITE,
-      sessionId: `review-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
-      timestamp: Date.now(),
-      url: window.location.href,
-      pathname: window.location.pathname,
-      title: document.title,
-      extra: {
-        page: comment.page,
-        selector: comment.selector,
-        offsetX: comment.offsetX,
-        offsetY: comment.offsetY,
-        text: comment.text,
-        suggested_text: comment.suggested_text,
-        author: comment.author,
-        reply_to: comment.reply_to,
-        resolved: newResolved
-      }
-    };
-
-    fetch(`${API_BASE}?action=events`, {
+    fetch(`${API_BASE}?action=comment-update&site=${SITE}&key=${DASHBOARD_KEY}`, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ events: [payload] }),
+      body: JSON.stringify({ id: comment.id, resolved: newResolved }),
       keepalive: true
     }).then(r => r.json())
       .then(() => {
@@ -633,8 +612,10 @@
 
   // ============ LOAD COMMENTS FROM API ============
   async function loadComments() {
+    // Primary: dedicated keyed comments endpoint (same Base44 function, action=comments)
+    // Fallback: dashboard aggregation which also includes a comments array
     try {
-      const url = `${API_BASE}?action=dashboard&site=${SITE}&key=${DASHBOARD_KEY}&days=365&device=all`;
+      const url = `${API_BASE}?action=comments&site=${SITE}&key=${DASHBOARD_KEY}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
@@ -643,8 +624,19 @@
       renderPins();
       updateBar();
     } catch (err) {
-      log('Load comments failed', err);
-      comments = [];
+      log('comments endpoint failed, trying dashboard fallback', err);
+      try {
+        const url2 = `${API_BASE}?action=dashboard&site=${SITE}&key=${DASHBOARD_KEY}&days=365&device=all`;
+        const res2 = await fetch(url2);
+        if (!res2.ok) throw new Error(`HTTP ${res2.status}`);
+        const data2 = await res2.json();
+        comments = data2.comments || [];
+        log(`Loaded ${comments.length} comments via dashboard`);
+      } catch (err2) {
+        log('Load comments failed', err2);
+        comments = [];
+      }
+      renderPins();
       updateBar();
     }
   }
