@@ -23,8 +23,6 @@ async function send(t){t=t.trim();if(!t)return;w.querySelector('.cw-chips').styl
   sessionStorage.setItem('cw-'+site,JSON.stringify(hist.slice(-20)))}
 w.querySelector('form').onsubmit=e=>{e.preventDefault();send(inp.value)};w.querySelectorAll('.cw-chips button').forEach(c=>c.onclick=()=>send(c.textContent));
 })();
-/* smooth inertia scroll, same settings Azends uses (Lenis lerp .1) */
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer:coarse)').matches)return;const s=document.createElement('script');s.src='https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';s.onload=()=>{const l=new Lenis({lerp:.1});const raf=t=>{l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);window.__lenis=l};document.head.appendChild(s)})();
 /* ---- mailto forms: validate, attempt mailto, show inline confirmation ---- */
 (function(){
 const d=document,TEL='sms:+14039230015';
