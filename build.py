@@ -298,7 +298,7 @@ lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};addEventListener('key
 # ---------- how we build ----------
 flow_svg = """<svg viewBox="0 0 640 300"><g class="node"><rect x="20" y="120" width="130" height="60" rx="14"/><text x="85" y="148" text-anchor="middle">You</text><text class="sub" x="85" y="166" text-anchor="middle" id="youSub">own the lot</text></g>
 <g class="node"><rect x="255" y="20" width="130" height="60" rx="14"/><text x="320" y="48" text-anchor="middle">Steve</text><text class="sub" x="320" y="66" text-anchor="middle">manages the build</text></g>
-<g class="node"><rect x="255" y="220" width="130" height="60" rx="14"/><text x="320" y="248" text-anchor="middle" id="midT">Your bank</text><text class="sub" x="320" y="266" text-anchor="middle" id="midS">mortgage draws</text></g>
+<g class="node" id="funding-node"><rect x="255" y="220" width="130" height="60" rx="14"/><text x="320" y="248" text-anchor="middle" id="midT">Your bank</text><text class="sub" x="320" y="266" text-anchor="middle" id="midS">mortgage draws</text></g>
 <g class="node"><rect x="490" y="120" width="130" height="60" rx="14"/><text x="555" y="148" text-anchor="middle">Trades</text><text class="sub" x="555" y="166" text-anchor="middle">paid at cost</text></g>
 <path id="p1" class="path" d="M150 150 C 230 150, 400 150, 490 150"/><path id="p2" class="path" d="M150 140 C 200 60, 220 50, 255 50"/><path id="p3" class="path" d="M150 162 C 200 240, 220 250, 255 250"/><path id="p4" class="path" d="M385 250 C 430 250, 460 200, 490 165"/>
 <g id="coins"></g></svg>"""
@@ -334,7 +334,7 @@ page('how-we-build.html', "How we build | Blumer Homes", "Three ways to build wi
 {t:'Your bank pays as you go.',d:'Your bank pays out mortgage draws at each stage of construction. You use them to pay invoices at builder\\'s cost, and we look after the rest.',paths:['p3','p4','p2'],mid:['Your bank','mortgage draws'],you:'own the lot'},
 {t:'We carry the build.',d:"Our builder partner buys the lot and finances construction. It costs the most because it needs financing and credit, but you don't have to carry the build.",paths:['p2','p1'],mid:['Builder partner','buys lot, finances'],you:'buys the finished home'}];
 const coins=document.getElementById('coins');let mode=0,anims=[];
-function setMode(m){mode=m;document.querySelectorAll('#tabs .chip').forEach((c,i)=>c.classList.toggle('on',i===m));mt.textContent=M[m].t;md.textContent=M[m].d;midT.textContent=M[m].mid[0];midS.textContent=M[m].mid[1];youSub.textContent=M[m].you;
+function setMode(m){mode=m;document.querySelectorAll('#tabs .chip').forEach((c,i)=>c.classList.toggle('on',i===m));mt.textContent=M[m].t;md.textContent=M[m].d;document.getElementById('funding-node').style.display=m===0?'none':'';['p3','p4'].forEach(id=>document.getElementById(id).style.display=m===0?'none':'');midT.textContent=M[m].mid[0];midS.textContent=M[m].mid[1];youSub.textContent=M[m].you;
 document.querySelectorAll('.flow .path').forEach(p=>p.style.stroke=M[m].paths.includes(p.id)?'#b5652b':'#d9cfbf');coins.innerHTML='';
 M[m].paths.forEach((id,k)=>{for(let j=0;j<3;j++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',6);c.setAttribute('class','coin');c.dataset.p=id;c.dataset.o=j/3+k*.13;coins.appendChild(c)}})}
 document.querySelectorAll('#tabs .chip').forEach((c,i)=>c.onclick=()=>setMode(i));setMode(0);
@@ -370,7 +370,7 @@ AREA_MAP = {'calgary-inner-city': 'Calgary, Alberta', 'fort-mcmurray': 'Fort McM
 cards = ''.join(f'<a class="ac reveal" href="{k}.html"><img src="img/{v[1]}.jpg" alt="{v[0]}"><div><h3>{v[0]}</h3><p>{v[2]}</p><span>See {v[0].split(",")[0]} →</span></div></a>' for k, v in AREAS.items())
 page('areas.html', 'Where we build | Blumer Homes', 'Blumer Homes builds in Calgary\'s inner city, Fort McMurray, Strathmore, High River, Chestermere and across Alberta.', f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Areas</div><div class="eyebrow">Where we build</div><h1>Calgary first. <em>Alberta when it's the right project.</em></h1></div></section>
-<section style="padding-top:10px"><div class="wrap two">{amap}<div class="reveal"><h2 style="margin-bottom:12px">From Hillhurst <em>to Fort McMurray.</em></h2><p style="color:var(--mute)">Most of Steve's work is in Calgary's inner city. He has also built in Fort McMurray during the rebuild, in Strathmore, High River and Chestermere, and in Thompson, Manitoba.</p></div></div></section>
+<section style="padding-top:10px"><div class="wrap two">{amap}<div class="reveal"><h2 style="margin-bottom:12px">From Hillhurst <em>to Thompson, Manitoba.</em></h2><p style="color:var(--mute)">Most of Steve's work is in Calgary's inner city. He has also built in Fort McMurray during the rebuild, in Strathmore, High River and Chestermere, and in Thompson, Manitoba, where he built a gas bar for an Indigenous group.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="cards3">{cards}</div></div></section>{CTA}""")
 for k, (name, img, sub, intro, facts) in AREAS.items():
     fx_ = ''.join(f'<div class="reveal"><b>{a}</b><span>{b}</span></div>' for a, b in facts)
@@ -384,7 +384,6 @@ for k, (name, img, sub, intro, facts) in AREAS.items():
 
 # ---------- about ----------
 quotes = [('Cozy and beautiful', 'Steve, thank you for building such a cozy and beautiful house for us! We are very happy here and our house quickly became our home. It was a pleasure to deal with you!', 'Scott, Lisa and Elie'),
-          ('Attentive and helpful', 'From start to finish, Steve was attentive to our concerns, respectful to our needs and helpful in explaining different aspects of each part of the buildout. He cares about his clients and goes out of his way to make sure they are happy.', 'Michael and Tracy'),
           ('Love our house', 'We absolutely love our house! The design is beautiful and we love how much natural light comes in. Steve has been great to work with!', 'Taryn and Alistair'),
           ('Very high quality', "Steve's attention to detail and commitment to use best in class tradespeople results in homes of very high quality. Without hesitation, I would recommend Steve and will most definitely build another home with him in the future.", 'Chris')]
 qhtml = ''.join(f'<div class="q"><div class="eyebrow">{a}</div><p style="margin-top:10px">"{b}"</p><span>{c}</span></div>' for a, b, c in quotes)
